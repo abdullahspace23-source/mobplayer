@@ -689,7 +689,7 @@ private fun DeleteConfirmationDialog(
 ) {
     val selectedVideos = selectionItems.filterIsInstance<SelectionItem.Video>()
     val selectedFolders = selectionItems.filterIsInstance<SelectionItem.Folder>()
-    var permanently by rememberSaveable { mutableStateOf(value = false) }
+    var permanently by rememberSaveable { mutableStateOf(value = true) }
 
     NextDialog(
         onDismissRequest = onCancel,
