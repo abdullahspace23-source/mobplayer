@@ -678,24 +678,45 @@ class LocalMediaOperationsService(private val context: Context) : MediaOperation
             },
         )
 
-    @RequiresApi(Build.VERSION_CODES.R)
-    private suspend fun requestTrashR(uris: List<Uri>, trashed: Boolean): Boolean =
-        requestMediaAccess(
+        @RequiresApi(Build.VERSION_CODES.R)
+    private suspend fun requestTrashR(uris: List<Uri>, trashed: Boolean): Boolean {
+        if (android.os.Environment.isExternalStorageManager()) {
+            return uris.map { uri ->
+                runCatching {
+                    contentResolver.update(
+                        uri,
+                        ContentValues().apply {
+                            put(MediaStore.MediaColumns.IS_TRASHED, if (trashed) 1 else 0)
+                        },
+                        null,
+                        null,
+                    ) > 0
+                }.getOrDefault(false)
+            }.all { it }
+        }
+        return requestMediaAccess(
             pendingIntent = MediaStore.createTrashRequest(
                 contentResolver,
                 uris,
                 trashed,
             ),
         )
+    }
 
     @RequiresApi(Build.VERSION_CODES.R)
-    private suspend fun requestDeleteR(uris: List<Uri>): Boolean = requestMediaAccess(
-        pendingIntent = MediaStore.createDeleteRequest(
-            contentResolver,
-            uris,
-        ),
-    )
-
+    private suspend fun requestDeleteR(uris: List<Uri>): Boolean {
+        if (android.os.Environment.isExternalStorageManager()) {
+            return uris.map { uri ->
+                runCatching { contentResolver.delete(uri, null, null) > 0 }.getOrDefault(false)
+            }.all { it }
+        }
+        return requestMediaAccess(
+            pendingIntent = MediaStore.createDeleteRequest(
+                contentResolver,
+                uris,
+            ),
+        )
+    }
     private fun mediaExists(uri: Uri): Boolean = runCatching {
         contentResolver.query(
             uri,
