@@ -439,7 +439,9 @@ fun NextNavigationBar(
                 Spacer(Modifier.weight(weight = 1f))
             }
 
-            fabState?.let { fab ->
+                        fabState?.takeUnless {
+                state.topLevelRoute is VaultRoute || state.topLevelRoute is AboutPreferencesRoute
+            }?.let { fab ->
                 FloatingActionButton(
                     onClick = fab.onClick,
                     modifier = Modifier
