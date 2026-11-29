@@ -431,7 +431,7 @@ fun NextNavigationBar(
         ) {
             if (!showFabOnly) {
                 NavigationView(
-                    modifier = Modifier.fillMaxWidth(0.92f),
+                    modifier = Modifier.fillMaxWidth(0.79f),
                     destinations = state.destinations,
                     isSelected = { it.route == state.topLevelRoute },
                     onDestinationClick = { state.switchTo(it.route) },
@@ -549,7 +549,7 @@ fun NavigationView(
                 destinations.forEach { destination ->
                     val isSelected = isSelected(destination)
                     Box(
-                                            modifier = Modifier.weight(1f).zIndex(zIndex = if (isSelected) 0f else 1f),
+                                                                modifier = Modifier.weight(1f).zIndex(zIndex = if (isSelected) 0f else 1f),
                         contentAlignment = Alignment.Center,
                     ) {
                         if (isSelected) {
