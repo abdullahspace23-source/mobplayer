@@ -438,15 +438,15 @@ fun NextNavigationBar(
             } else {
                 Spacer(Modifier.weight(weight = 1f))
             }
-if (!showFabOnly && (state.topLevelRoute is VaultRoute || state.topLevelRoute is AboutPreferencesRoute)) {
-                Spacer(Modifier.size(56.dp))
-}
+        }
                         fabState?.takeUnless {
                 state.topLevelRoute is VaultRoute || state.topLevelRoute is AboutPreferencesRoute
             }?.let { fab ->
                 FloatingActionButton(
                     onClick = fab.onClick,
                     modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(bottom = if (showFabOnly) 0.dp else 68.dp)
                         .testTag(tag = "top_level_fab")
                         .focusRequester(focusRequester = fabFocusRequester)
                         .tvFocusRing(shape = MaterialTheme.shapes.large)
@@ -496,7 +496,7 @@ if (!showFabOnly && (state.topLevelRoute is VaultRoute || state.topLevelRoute is
                             contentDescription = null,
                         )
                     }
-                }
+                
             }
         }
     }
