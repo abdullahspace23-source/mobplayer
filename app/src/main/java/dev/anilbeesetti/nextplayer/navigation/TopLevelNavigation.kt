@@ -431,7 +431,7 @@ fun NextNavigationBar(
         ) {
             if (!showFabOnly) {
                 NavigationView(
-                    modifier = Modifier.fillMaxWidth(0.79f),
+                    modifier = Modifier.fillMaxWidth(0.71f),
                     destinations = state.destinations,
                     isSelected = { it.route == state.topLevelRoute },
                     onDestinationClick = { state.switchTo(it.route) },
