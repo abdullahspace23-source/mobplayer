@@ -438,7 +438,9 @@ fun NextNavigationBar(
             } else {
                 Spacer(Modifier.weight(weight = 1f))
             }
-
+if (!showFabOnly && (state.topLevelRoute is VaultRoute || state.topLevelRoute is AboutPreferencesRoute)) {
+                Spacer(Modifier.size(56.dp))
+}
                         fabState?.takeUnless {
                 state.topLevelRoute is VaultRoute || state.topLevelRoute is AboutPreferencesRoute
             }?.let { fab ->
