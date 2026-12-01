@@ -36,7 +36,7 @@ fun PlaybackSpeedButton(player: Player?, onClick: () -> Unit, modifier: Modifier
         contentPadding = PaddingValues(4.dp),
     ) {
         Box(
-            modifier = Modifier.size(28.dp),
+            modifier = Modifier.size(34.dp),
             contentAlignment = Alignment.Center,
         ) {
             BasicText(
