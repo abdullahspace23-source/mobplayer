@@ -257,6 +257,7 @@ fun ControlsBottomView(
                         Icon(
                             painter = painterResource(R.drawable.ic_playlist),
                             contentDescription = null,
+modifier = Modifier.size(29.dp),
                         )
                     }
                     PlaybackSpeedButton(
@@ -304,6 +305,7 @@ fun ControlsBottomView(
                         Icon(
                             painter = painterResource(R.drawable.ic_playlist),
                             contentDescription = null,
+                            modifier = Modifier.size(29.dp),
                         )
                     }
                 }
