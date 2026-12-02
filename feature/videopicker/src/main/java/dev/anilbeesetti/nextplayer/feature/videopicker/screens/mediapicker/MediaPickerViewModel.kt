@@ -496,7 +496,8 @@ class MediaPickerViewModel(
     }
     private fun renameFolder(folderPath: String, newName: String) {
         viewModelScope.launch {
-            mediaOperationsService.renameFolder(folderPath = folderPath, newName = newName)
+            val ok = mediaOperationsService.renameFolder(folderPath = folderPath, newName = newName)
+systemService.showToast(text = if (ok) "Renamed" else "Rename failed", Toast.LENGTH_SHORT)
             mediaSynchronizer.refresh()
         }
     }
