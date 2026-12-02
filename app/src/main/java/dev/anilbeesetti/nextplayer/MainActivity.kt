@@ -176,7 +176,11 @@ installSplashScreen().setKeepOnScreenCondition {
                             backStack = moreStack,
                             onVaultBack = { navState.switchTo(TopLevelDestination.MEDIA.route) },
                         )
-                        settingsNavGraph(backStack = navState.currentStack)
+                        settingsNavGraph(
+    backStack = navState.currentStack,
+    isMagicTab = navState.destinations[navState.selectedIndex] == TopLevelDestination.ABOUT,
+    onMagicBack = { navState.switchTo(TopLevelDestination.MEDIA.route) },
+)
                     }
 
                     val topLevelFabStates =
