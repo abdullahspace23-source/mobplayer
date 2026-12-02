@@ -771,14 +771,29 @@ class LocalMediaOperationsService(private val context: Context) : MediaOperation
             }
         }
     }.getOrNull() ?: false
-    override suspend fun renameFolder(folderPath: String, newName: String): Boolean = runCatching {
+    override suspend fun renameFolder(folderPath: String, newName: String): Boolean {
+    fun say(m: String) = android.widget.Toast.makeText(context, m, android.widget.Toast.LENGTH_LONG).show()
     val oldDir = File(folderPath)
     val newDir = File(oldDir.parentFile, newName)
-    if (!oldDir.isDirectory || newDir.exists()) return@runCatching false
-    val oldFiles = oldDir.walkTopDown().filter { it.isFile }.map { it.path }.toList()
-    if (!oldDir.renameTo(newDir)) return@runCatching false
+    if (!oldDir.isDirectory) {
+        say("not a folder: $folderPath")
+        return false
+    }
+    if (newDir.exists()) {
+        say("name already exists")
+        return false
+    }
+    val ok = runCatching { oldDir.renameTo(newDir) }.getOrElse {
+        say("error: ${it.message}")
+        false
+    }
+    if (!ok) {
+        val manage = if (android.os.Build.VERSION.SDK_INT >= 30) android.os.Environment.isExternalStorageManager() else true
+        say("renameTo false, allFiles=$manage, path=$folderPath")
+        return false
+    }
     val newFiles = newDir.walkTopDown().filter { it.isFile }.map { it.path }.toList()
-    android.media.MediaScannerConnection.scanFile(context, (oldFiles + newFiles).toTypedArray(), null, null)
-    true
-}.getOrDefault(false)
+    android.media.MediaScannerConnection.scanFile(context, newFiles.toTypedArray(), null, null)
+    return true
+    }
 }
