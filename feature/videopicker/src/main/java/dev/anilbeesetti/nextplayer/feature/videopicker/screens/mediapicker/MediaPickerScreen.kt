@@ -359,6 +359,11 @@ internal fun MediaPickerScreenContent(
                     onAction(MediaPickerAction.ShowAddToPlaylist(selectionManager.selectionItems))
                 },
                 onRenameAction = {
+                    val selectedFolder = selectionManager.selectionItems.firstOrNull() as? SelectionItem.Folder
+if (selectedFolder != null) {
+    showRenameFolderFor = selectedFolder.path
+    return@SelectionActionsSheet
+}
                     val selectedVideo =
                         selectionManager.selectionItems.firstOrNull()
                             ?: return@SelectionActionsSheet
