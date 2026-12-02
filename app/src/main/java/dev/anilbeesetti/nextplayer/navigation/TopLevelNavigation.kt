@@ -409,6 +409,16 @@ fun NextNavigationBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .thenIf(condition = !showFabOnly) {
+    background(
+        brush = Brush.verticalGradient(
+            colors = listOf(
+                Color.Transparent,
+                MaterialTheme.colorScheme.background,
+            ),
+        ),
+    )
+            }
             .navigationBarsPadding()
             .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
             .padding(bottom = 12.dp)
