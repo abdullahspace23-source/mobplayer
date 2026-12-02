@@ -178,7 +178,7 @@ installSplashScreen().setKeepOnScreenCondition {
                         )
                         settingsNavGraph(
     backStack = navState.currentStack,
-    isMagicTab = navState.destinations[navState.selectedIndex] == TopLevelDestination.ABOUT,
+    isMagicTab = { navState.destinations[navState.selectedIndex] == TopLevelDestination.ABOUT },
     onMagicBack = { navState.switchTo(TopLevelDestination.MEDIA.route) },
 )
                     }
