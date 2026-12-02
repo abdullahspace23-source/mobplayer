@@ -35,6 +35,7 @@ class SelectionManager(
         selectionItems.size == 1 &&
             selectionItems.first() is SelectionItem.Folder
     }
+    
 
     fun toggleFolderSelection(folder: Folder) {
         val selectedFolder = selectionItems.find { it.id == folder.path }
