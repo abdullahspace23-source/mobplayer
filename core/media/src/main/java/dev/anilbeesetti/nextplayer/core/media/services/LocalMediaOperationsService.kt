@@ -771,4 +771,14 @@ class LocalMediaOperationsService(private val context: Context) : MediaOperation
             }
         }
     }.getOrNull() ?: false
+    override suspend fun renameFolder(folderPath: String, newName: String): Boolean = runCatching {
+    val oldDir = File(folderPath)
+    val newDir = File(oldDir.parentFile, newName)
+    if (!oldDir.isDirectory || newDir.exists()) return@runCatching false
+    val oldFiles = oldDir.walkTopDown().filter { it.isFile }.map { it.path }.toList()
+    if (!oldDir.renameTo(newDir)) return@runCatching false
+    val newFiles = newDir.walkTopDown().filter { it.isFile }.map { it.path }.toList()
+    android.media.MediaScannerConnection.scanFile(context, (oldFiles + newFiles).toTypedArray(), null, null)
+    true
+}.getOrDefault(false)
 }
