@@ -493,6 +493,12 @@ class MediaPickerViewModel(
             )
         }
     }
+    private fun renameFolder(folderPath: String, newName: String) {
+        viewModelScope.launch {
+            mediaOperationsService.renameFolder(folderPath = folderPath, newName = newName)
+            mediaSynchronizer.refresh()
+        }
+    }
 
     private fun refresh() {
         viewModelScope.launch {
