@@ -174,6 +174,7 @@ installSplashScreen().setKeepOnScreenCondition {
                         moreNavGraph(
                             context = this@MainActivity,
                             backStack = moreStack,
+                            onVaultBack = { navState.switchTo(TopLevelDestination.MEDIA.route) },
                         )
                         settingsNavGraph(backStack = navState.currentStack)
                     }
