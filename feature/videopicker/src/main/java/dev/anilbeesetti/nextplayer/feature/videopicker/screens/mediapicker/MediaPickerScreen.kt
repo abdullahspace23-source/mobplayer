@@ -188,6 +188,7 @@ internal fun MediaPickerScreenContent(
 
     var showQuickSettingsDialog by rememberSaveable { mutableStateOf(value = false) }
     var showRenameActionFor: Video? by rememberSaveable { mutableStateOf(value = null) }
+    var showRenameFolderFor: String? by rememberSaveable { mutableStateOf(value = null) }
     var showDeleteVideosConfirmation by rememberSaveable { mutableStateOf(value = false) }
 
     val mediaHolder = (state.mediaDataState as? DataState.Success)?.value
@@ -513,6 +514,17 @@ internal fun MediaPickerScreenContent(
                 showRenameActionFor = null
             },
         )
+    }
+    showRenameFolderFor?.let { folderPath ->
+    RenameDialog(
+        name = java.io.File(folderPath).name,
+        onDismiss = { showRenameFolderFor = null },
+        onDone = {
+            onAction(MediaPickerAction.RenameFolder(folderPath, it))
+            selectionManager.exitSelectionMode()
+            showRenameFolderFor = null
+        },
+    )
     }
 
     state.mediaInfo?.let { mediaInfo ->
