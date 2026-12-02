@@ -348,7 +348,7 @@ internal fun MediaPickerScreenContent(
                     selectionManager.isInSelectionMode &&
                         selectionManager.selectionItems.isNotEmpty(),
                 contentFocusRequester = focusState.requester,
-                showRenameAction = selectionManager.|| selectionManager.isSingleFolderSelected,
+                showRenameAction = selectionManager.isSingleVideoSelected || selectionManager.isSingleFolderSelected,
                 showInfoAction = selectionManager.isSingleVideoSelected,
                 showHideAction = selectionManager.selectionItems.isNotEmpty(),
                 onPlayAction = {
@@ -360,6 +360,10 @@ internal fun MediaPickerScreenContent(
                 },
                 onRenameAction = {
                     val selectedFolder = selectionManager.selectionItems.firstOrNull() as? SelectionItem.Folder
+                    if (selectedFolder != null) {
+    showRenameFolderFor = selectedFolder.path
+    return@SelectionActionsSheet
+                    }
                     val selectedVideo =
                         selectionManager.selectionItems.firstOrNull()
                             ?: return@SelectionActionsSheet
