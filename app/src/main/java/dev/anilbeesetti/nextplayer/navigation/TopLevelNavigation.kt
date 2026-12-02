@@ -516,10 +516,6 @@ fun NavigationView(
 
     Box(
         modifier = modifier
-            .graphicsLayer(
-                shadowElevation = with(LocalDensity.current) { 6.dp.toPx() },
-                shape = CircleShape,
-            )
             .clip(shape = CircleShape)
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(4.dp),
