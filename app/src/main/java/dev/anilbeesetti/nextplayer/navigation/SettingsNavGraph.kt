@@ -30,7 +30,7 @@ import dev.anilbeesetti.nextplayer.settings.navigation.thumbnailPreferencesEntry
 
 fun EntryProviderScope<NavKey>.settingsNavGraph(
     backStack: NavBackStack<NavKey>,
-    isMagicTab: Boolean,
+    isMagicTab: () -> Boolean,
     onMagicBack: () -> Unit,
 ) {
     settingsEntry(
@@ -79,7 +79,7 @@ fun EntryProviderScope<NavKey>.settingsNavGraph(
     )
     aboutPreferencesEntry(
         onLibrariesClick = backStack::navigateToLibraries,
-        onNavigateUp = { if (isMagicTab) onMagicBack() else backStack.removeLastIfNotRoot() },
+        onNavigateUp = { if (isMagicTab()) onMagicBack() else backStack.removeLastIfNotRoot() },
     )
     librariesEntry(
         onNavigateUp = { backStack.removeLastIfNotRoot() },
