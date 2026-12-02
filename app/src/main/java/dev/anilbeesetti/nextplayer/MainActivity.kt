@@ -15,6 +15,7 @@ import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -45,7 +46,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRequesterfocusRequester
+import androidx.compose.ui.input.pointer.pofocusGroup
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -304,6 +306,24 @@ fun NavigationLayout(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .thenIf(condition = showNavigation && !isTv) {
+    pointerInput(key1 = state.selectedIndex) {
+        var dragTotal = 0f
+        detectHorizontalDragGestures(
+            onDragStart = { dragTotal = 0f },
+            onDragCancel = { dragTotal = 0f },
+            onDragEnd = {
+                val target = when {
+                    dragTotal < -150f -> state.selectedIndex + 1
+                    dragTotal > 150f -> state.selectedIndex - 1
+                    else -> -1
+                }
+                state.destinations.getOrNull(target)?.let { state.switchTo(it.route) }
+            },
+            onHorizontalDrag = { _, amount -> dragTotal += amount },
+        )
+    }
+                        }
                         .thenIf(condition = isTv) {
                             // The FAB sits outside screen content, whose full-height focus groups
                             // overlap it. Enter the content explicitly instead of searching the rail.
