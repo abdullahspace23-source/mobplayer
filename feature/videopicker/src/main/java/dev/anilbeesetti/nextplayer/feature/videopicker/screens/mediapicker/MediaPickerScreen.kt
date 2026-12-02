@@ -177,6 +177,16 @@ internal fun MediaPickerScreenContent(
         val isPermissionGranted = permissionState.status.isGranted
         if (isPermissionGranted && !wasPermissionGranted) {
             onAction(MediaPickerAction.OnPermissionAccepted)
+            if (android.os.Build.VERSION.SDK_INT >= 30 && !android.os.Environment.isExternalStorageManager()) {
+    runCatching {
+        context.startActivity(
+            android.content.Intent(
+                android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                android.net.Uri.parse("package:" + context.packageName),
+            ),
+        )
+    }
+            }
         }
         wasPermissionGranted = isPermissionGranted
     }
