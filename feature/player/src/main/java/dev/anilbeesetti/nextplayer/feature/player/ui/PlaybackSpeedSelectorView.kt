@@ -1,5 +1,13 @@
 package dev.anilbeesetti.nextplayer.feature.player.ui
-
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.annotation.OptIn
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -71,7 +79,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
             Row(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                FilledTonalIconButton(
+                HoldRepeatTonalIconButton(
                     onClick = {
                         val newSpeed = (playbackParametersState.speed - stepSize).coerceAtLeast(
                             minimumValue = minValue,
@@ -92,7 +100,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                     modifier = Modifier.weight(weight = 1f),
                 )
 
-                FilledTonalIconButton(
+                HoldRepeatTonalIconButton(
                     onClick = {
                         val newSpeed = (playbackParametersState.speed + stepSize).coerceAtMost(
                             maximumValue = maxValue,
@@ -200,4 +208,31 @@ fun BoxScope.PlaybackSpeedSelectorView(
             }
         }
     }
+}
+
+@Composable
+private fun HoldRepeatTonalIconButton(
+    onClick: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val currentOnClick by rememberUpdatedState(onClick)
+    var repeated by remember { mutableStateOf(false) }
+    LaunchedEffect(isPressed) {
+        if (isPressed) {
+            repeated = false
+            delay(400)
+            repeated = true
+            while (true) {
+                currentOnClick()
+                delay(70)
+            }
+        }
+    }
+    FilledTonalIconButton(
+        onClick = { if (!repeated) currentOnClick() },
+        interactionSource = interactionSource,
+        content = content,
+    )
 }
