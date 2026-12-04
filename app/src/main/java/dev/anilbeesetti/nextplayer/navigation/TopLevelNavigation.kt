@@ -541,8 +541,9 @@ fun NavigationView(
             Row(
                 modifier = Modifier.fillMaxWidth().pointerInput(destinations.size) {
     var lastX = 0f
+                    var lastIdx = -1
     detectHorizontalDragGestures(
-        onDragStart = { lastX = it.x },
+        onDragStart = { lastX = it.x; lastIdx = -1 },
         onDragEnd = {
             val count = destinations.size
             if (count > 0 && size.width > 0) {
@@ -550,7 +551,16 @@ fun NavigationView(
                 onDestinationClick(destinations[index])
             }
         },
-        onHorizontalDrag = { change, _ -> lastX = change.position.x },
+        onHorizontalDrag = { change, _ ->
+    lastX = change.position.x
+    if (size.width > 0) {
+        val i = ((lastX / size.width) * destinations.size).toInt().coerceIn(0, destinations.size - 1)
+        if (i != lastIdx) {
+            lastIdx = i
+            onDestinationClick(destinations[i])
+        }
+    }
+},
     )
 },
                 verticalAlignment = Alignment.CenterVertically,
