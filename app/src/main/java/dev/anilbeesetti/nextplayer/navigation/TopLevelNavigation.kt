@@ -543,7 +543,7 @@ fun NavigationView(
     var lastX = 0f
                     var lastIdx = -1
     detectHorizontalDragGestures(
-        onDragStart = { lastX = it.x; lastIdx = -1 },
+        onDragStart = { lastX = it.x; lastIdx = ((it.x / size.width) * destinations.size).toInt().coerceIn(0, destinations.size - 1) },
         onDragEnd = {
             val count = destinations.size
             if (count > 0 && size.width > 0) {
