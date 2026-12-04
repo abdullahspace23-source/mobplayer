@@ -116,18 +116,12 @@ private fun AboutPreferencesScreenContent(
         },
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) { innerPadding ->
-        Box(
-    modifier = Modifier
-        .fillMaxSize()
-        .padding(paddingValues = innerPadding)
-        .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-        .background(MaterialTheme.colorScheme.background),
-) {
 Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(state = rememberScrollState())
                 .tvListFocus(focusRequester = listFocusRequester)
+                .padding(paddingValues = innerPadding)
                 .padding(horizontal = 16.dp)
                 .padding(
                     top = 16.dp,
@@ -195,8 +189,7 @@ Column(
                     isLastItem = true,
                 )
             }
-        }
-    }
+}
     }
 }
 
