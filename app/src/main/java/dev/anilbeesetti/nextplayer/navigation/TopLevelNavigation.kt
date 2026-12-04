@@ -548,13 +548,15 @@ fun NavigationView(
             val count = destinations.size
             if (count > 0 && size.width > 0) {
                 val index = ((lastX / size.width) * count).toInt().coerceIn(0, count - 1)
-                onDestinationClick(destinations[index])
+  
             }
         },
         onHorizontalDrag = { change, _ ->
     lastX = change.position.x
     if (size.width > 0) {
-        val i = ((lastX / size.width) * destinations.size).toInt().coerceIn(0, destinations.size - 1)
+        val w = size.width.toFloat() / destinations.size
+val raw = (lastX / w).toInt().coerceIn(0, destinations.size - 1)
+val i = if (lastIdx < 0 || lastX < lastIdx * w - 0.35f * w || lastX > (lastIdx + 1) * w + 0.35f * w) raw else lastIdx
         if (i != lastIdx) {
             lastIdx = i
             onDestinationClick(destinations[i])
