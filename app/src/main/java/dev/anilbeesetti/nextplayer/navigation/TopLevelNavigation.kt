@@ -1,4 +1,6 @@
 package dev.anilbeesetti.nextplayer.navigation
+import androidx.compose.ui.graphics.graphicsLayer
+
 
 import android.os.Build
 import android.view.RoundedCorner
@@ -516,8 +518,8 @@ fun NavigationView(
 
     Box(
         modifier = modifier
-            .clip(shape = CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            
+            .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)
             .padding(4.dp),
     ) {
         LookaheadScope {
@@ -531,6 +533,7 @@ fun NavigationView(
                                     lookaheadScope = this@LookaheadScope,
                                     boundsTransform = boundsTransform,
                                 )
+                                .graphicsLayer { scaleX = 1.1f; scaleY = 1.25f }
                                 .clip(shape = CircleShape)
                                 .background(MaterialTheme.colorScheme.secondaryContainer),
                         )
@@ -604,13 +607,13 @@ fun NavigationView(
                                     Icon(
                                         painter = painterResource(destination.iconRes),
                                         contentDescription = stringResource(destination.labelRes),
-                                        modifier = Modifier.size(24.dp),
+                                        modifier = Modifier.size(if (isSelected) 28.dp else 24.dp),
                                     )
                                 } else {
                                     Icon(
                                         imageVector = destination.icon,
                                         contentDescription = stringResource(destination.labelRes),
-                                        modifier = Modifier.size(24.dp),
+                                        modifier = Modifier.size(if (isSelected) 28.dp else 24.dp),
                                     )
                                 }
                             }
