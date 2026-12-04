@@ -107,7 +107,7 @@ private fun AboutPreferencesScreenContent(
                     ) {
                         Icon(
                             imageVector = NextIcons.ArrowBack,
-                            contentDescription = stringResource(id = R.string.navigate_uArrangement
+                            contentDescription = stringResource(id = R.string.navigate_up),
                                                                 
                         )
                     }
