@@ -9,7 +9,9 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -105,7 +107,8 @@ private fun AboutPreferencesScreenContent(
                     ) {
                         Icon(
                             imageVector = NextIcons.ArrowBack,
-                            contentDescription = stringResource(id = R.string.navigate_up),
+                            contentDescription = stringResource(id = R.string.navigate_uArrangement
+                                                                
                         )
                     }
                 },
@@ -113,12 +116,18 @@ private fun AboutPreferencesScreenContent(
         },
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) { innerPadding ->
-        Column(
+        Box(
+    modifier = Modifier
+        .fillMaxSize()
+        .padding(paddingValues = innerPadding)
+        .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+        .background(MaterialTheme.colorScheme.background),
+) {
+Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(state = rememberScrollState())
                 .tvListFocus(focusRequester = listFocusRequester)
-                .padding(paddingValues = innerPadding)
                 .padding(horizontal = 16.dp)
                 .padding(
                     top = 16.dp,
@@ -187,6 +196,7 @@ private fun AboutPreferencesScreenContent(
                 )
             }
         }
+    }
     }
 }
 
