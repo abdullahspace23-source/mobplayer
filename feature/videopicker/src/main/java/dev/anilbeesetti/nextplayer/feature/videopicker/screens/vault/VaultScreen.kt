@@ -231,14 +231,21 @@ private fun VaultPinContent(
         },
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) { padding ->
-        PinEntryContent(
-            modifier = Modifier.padding(paddingValues = padding),
-            title = title,
-            description = description,
-            pinErrorCount = pinErrorCount,
-            errorMessage = errorMessage,
-            onSubmit = onSubmit,
-        )
+        Box(
+    modifier = Modifier
+        .fillMaxSize()
+        .padding(paddingValues = padding)
+        .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+        .background(MaterialTheme.colorScheme.background),
+) {
+    PinEntryContent(
+        title = title,
+        description = description,
+        pinErrorCount = pinErrorCount,
+        errorMessage = errorMessage,
+        onSubmit = onSubmit,
+    )
+}
     }
 }
 
