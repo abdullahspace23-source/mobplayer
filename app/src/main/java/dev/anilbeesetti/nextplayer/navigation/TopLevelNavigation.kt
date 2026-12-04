@@ -1,4 +1,10 @@
 package dev.anilbeesetti.nextplayer.navigation
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+
 
 import android.os.Build
 import android.view.RoundedCorner
@@ -513,6 +519,9 @@ fun NavigationView(
 ) {
     val animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Rect>()
     val boundsTransform = remember { BoundsTransform { _, _ -> animationSpec } }
+    var dragging by remember { mutableStateOf(false) }
+var dragX by remember { mutableStateOf(0f) }
+val pillColor = MaterialTheme.colorScheme.secondaryContainer
 
     Box(
         modifier = modifier
@@ -539,21 +548,21 @@ fun NavigationView(
             }
 
             Row(
-                modifier = Modifier.fillMaxWidth().pointerInput(destinations.size) {
+                modifier = Modifier.fillMaxWidth().drawBehind { if (dragging) { val w = size.width / destinations.size; val left = (dragX - w / 2).coerceIn(0f, size.width - w); drawRoundRect(color = pillColor, topLeft = Offset(left, 0f), size = Size(w, size.height), cornerRadius = CornerRadius(size.height / 2)) } }.pointerInput(destinations.size) {
     var lastX = 0f
                     var lastIdx = -1
     detectHorizontalDragGestures(
-        onDragStart = { lastX = it.x; lastIdx = ((it.x / size.width) * destinations.size).toInt().coerceIn(0, destinations.size - 1) },
+        onDragStart = { lastX = it.x; dragX = it.x; dragging = true },
         onDragEnd = {
             val count = destinations.size
             if (count > 0 && size.width > 0) {
                 val index = ((lastX / size.width) * count).toInt().coerceIn(0, count - 1)
-  
+  dragging = false; onDestinationClick(destinations[index])
             }
         },
         onHorizontalDrag = { change, _ ->
-    lastX = change.position.x
-    if (size.width > 0) {
+    lastX = change.position.x; dragX = change.position.x
+    if (false) {
         val w = size.width.toFloat() / destinations.size
 val raw = (lastX / w).toInt().coerceIn(0, destinations.size - 1)
 val i = if (lastIdx < 0 || lastX < lastIdx * w - 0.35f * w || lastX > (lastIdx + 1) * w + 0.35f * w) raw else lastIdx
@@ -563,6 +572,7 @@ val i = if (lastIdx < 0 || lastX < lastIdx * w - 0.35f * w || lastX > (lastIdx +
         }
     }
 },
+        onDragCancel = { dragging = false },
     )
 },
                 verticalAlignment = Alignment.CenterVertically,
@@ -574,7 +584,7 @@ val i = if (lastIdx < 0 || lastX < lastIdx * w - 0.35f * w || lastX > (lastIdx +
                                                                 modifier = Modifier.weight(1f).zIndex(zIndex = if (isSelected) 0f else 1f),
                         contentAlignment = Alignment.Center,
                     ) {
-                        if (isSelected) {
+                        if (isSelected && !dragging) {
                             pill(this)
                         }
                         Column(
