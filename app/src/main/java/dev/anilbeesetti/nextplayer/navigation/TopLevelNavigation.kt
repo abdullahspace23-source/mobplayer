@@ -552,7 +552,7 @@ val pillColor = MaterialTheme.colorScheme.secondaryContainer
     var lastX = 0f
                     var lastIdx = -1
     detectHorizontalDragGestures(
-        onDragStart = { lastX = it.x; dragX = it.x; dragging = true },
+        onDragStart = { lastX = it.x; dragX = it.x; dragging = true; lastIdx = -1 },
         onDragEnd = {
             val count = destinations.size
             if (count > 0 && size.width > 0) {
@@ -562,10 +562,10 @@ val pillColor = MaterialTheme.colorScheme.secondaryContainer
         },
         onHorizontalDrag = { change, _ ->
     lastX = change.position.x; dragX = change.position.x
-    if (false) {
+    if (true) {
         val w = size.width.toFloat() / destinations.size
 val raw = (lastX / w).toInt().coerceIn(0, destinations.size - 1)
-val i = if (lastIdx < 0 || lastX < lastIdx * w - 0.35f * w || lastX > (lastIdx + 1) * w + 0.35f * w) raw else lastIdx
+val i = raw
         if (i != lastIdx) {
             lastIdx = i
             onDestinationClick(destinations[i])
