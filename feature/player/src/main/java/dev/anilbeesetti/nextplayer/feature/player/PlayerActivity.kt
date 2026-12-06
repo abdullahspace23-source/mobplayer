@@ -710,4 +710,10 @@ class PlayerActivity : ComponentActivity() {
     fun removeOnWindowAttributesChangedListener(listener: Consumer<WindowManager.LayoutParams?>) {
         onWindowAttributesChangedListener.remove(listener)
     }
+    override fun onStop() {
+        super.onStop()
+        if (!isFinishing && !isChangingConfigurations && !playerApi.launchInBackground) {
+            mediaController?.pause()
+        }
+    }
 }
