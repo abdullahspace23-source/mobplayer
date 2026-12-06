@@ -102,6 +102,9 @@ import org.koin.core.qualifier.named
 
 @OptIn(UnstableApi::class)
 class PlayerService : MediaSessionService() {
+    override fun onUpdateNotification(session: MediaSession, startInForegroundRequired: Boolean) {
+        super.onUpdateNotification(session, false)
+    }
 
     private val serviceScope: CoroutineScope = CoroutineScope(
         context =
