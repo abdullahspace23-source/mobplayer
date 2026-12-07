@@ -972,7 +972,24 @@ class PlayerService : MediaSessionService() {
 
         decoderManager.attach(player = player)
         player.addAnalyticsListener(decoderAnalyticsListener)
+                val speedPrefs = getSharedPreferences("video_speeds", android.content.Context.MODE_PRIVATE)
+        player.addListener(
+            object : Player.Listener {
+                private fun expectedSpeed(key: String): Float = speedPrefs.getFloat(key, playerPreferences.defaultPlaybackSpeed)
 
+                override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
+                    val key = mediaItem?.localConfiguration?.uri?.toString() ?: return
+                    player.setPlaybackSpeed(expectedSpeed(key))
+                }
+
+                override fun onPlaybackParametersChanged(playbackParameters: androidx.media3.common.PlaybackParameters) {
+                    val key = player.currentMediaItem?.localConfiguration?.uri?.toString() ?: return
+                    if (playbackParameters.speed != expectedSpeed(key)) {
+                        speedPrefs.edit().putFloat(key, playbackParameters.speed).apply()
+                    }
+                }
+            },
+        )
         try {
             mediaSession = MediaSession.Builder(
                 this,
