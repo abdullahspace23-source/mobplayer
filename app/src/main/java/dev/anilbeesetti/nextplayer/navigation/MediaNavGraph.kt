@@ -81,6 +81,10 @@ private fun Context.startPlayback(uri: Uri, playlist: List<Uri>?, grantReadPermi
             )
         }
         if (grantReadPermission) addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        val vaultNames = dev.anilbeesetti.nextplayer.feature.videopicker.navigation.VaultPlaybackNames.names
+        if (playlist != null && playlist.any { vaultNames.containsKey(it.toString()) }) {
+            putExtra("video_list.name", playlist.map { vaultNames[it.toString()] ?: "" }.toTypedArray())
+        }
     }
     startActivity(intent)
 }
