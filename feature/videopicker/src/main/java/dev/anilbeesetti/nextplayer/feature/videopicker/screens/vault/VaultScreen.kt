@@ -75,6 +75,7 @@ import dev.anilbeesetti.nextplayer.core.model.MediaLayoutMode
 import dev.anilbeesetti.nextplayer.core.model.Sort
 import dev.anilbeesetti.nextplayer.core.model.Video
 import dev.anilbeesetti.nextplayer.core.ui.R
+import dev.anilbeesetti.nextplayer.core.ui.components.BindTopLevelBottomBarVisible
 import dev.anilbeesetti.nextplayer.core.ui.components.CancelButton
 import dev.anilbeesetti.nextplayer.core.ui.components.MediaQuickSettingsDialog
 import dev.anilbeesetti.nextplayer.core.ui.components.NextDialog
@@ -534,6 +535,7 @@ private fun VaultGalleryContent(state: VaultUiState, onAction: (VaultAction) -> 
         },
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) { padding ->
+        BindTopLevelBottomBarVisible(visible = !selectionManager.isInSelectionMode)
         Box(
             modifier = Modifier
                 .fillMaxSize()
