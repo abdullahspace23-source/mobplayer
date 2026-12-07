@@ -218,6 +218,7 @@ class VaultViewModel(
         hiddenVideosJob = viewModelScope.launch {
             stateInternal.update { it.copy(isLoading = true) }
             getHiddenVideosUseCase(stateInternal.value.sort).collect { videos ->
+                dev.anilbeesetti.nextplayer.feature.videopicker.navigation.VaultPlaybackNames.names = videos.associate { it.uriString to it.nameWithExtension }
                 stateInternal.update {
                     it.copy(
                         hiddenVideos = videos,
