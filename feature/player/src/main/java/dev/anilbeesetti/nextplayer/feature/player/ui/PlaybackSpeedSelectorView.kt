@@ -226,7 +226,7 @@ private fun HoldRepeatTonalIconButton(
             repeated = true
             while (true) {
                 currentOnClick()
-                delay(70)
+                delay(35)
             }
         }
     }
