@@ -88,7 +88,7 @@ fun BoxScope.PlaylistView(modifier: Modifier = Modifier, show: Boolean, player: 
     OverlayView(
         modifier = modifier,
         show = show,
-        title = stringResource(R.string.now_playing),
+        title = stringResource(R.string.now_playing) + " (" + playlistState.mediaItemCount + ")",
     ) {
         if (playlistState.mediaItemCount == 0) {
             // Empty state
