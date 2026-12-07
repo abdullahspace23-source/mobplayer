@@ -106,6 +106,7 @@ fun VaultScreen(viewModel: VaultViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(viewModel) { onDispose { viewModel.onAction(VaultAction.Lock) } }
 
     LaunchedEffect(
         key1 = lifecycleOwner,
