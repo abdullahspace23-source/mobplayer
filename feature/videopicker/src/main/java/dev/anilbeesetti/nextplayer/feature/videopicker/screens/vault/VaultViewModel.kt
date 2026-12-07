@@ -229,7 +229,7 @@ class VaultViewModel(
     }
 
     private fun playVideo(video: Video) {
-        output.playVideo(video.uriString.toUri())
+        output.playVideos(stateInternal.value.hiddenVideos.dropWhile { it.uriString != video.uriString }.map { it.uriString.toUri() })
     }
 
     private fun playSelected(selectionItems: Set<SelectionItem>) {
