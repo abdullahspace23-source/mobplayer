@@ -118,6 +118,7 @@ class VaultViewModel(
             is VaultAction.DismissMediaInfo -> stateInternal.update { it.copy(mediaInfo = null) }
 
             is VaultAction.UpdateSort -> updateSort(action.sort)
+            is VaultAction.Lock -> stateInternal.update { if (it.stage == VaultStage.UNLOCKED) it.copy(stage = VaultStage.LOCKED) else it }
 
             is VaultAction.UpdateQuickSettings -> {
                 updateSort(action.sort)
@@ -312,6 +313,7 @@ sealed interface VaultAction {
     data object DismissMediaInfo : VaultAction
     data class UpdateSort(val sort: Sort) : VaultAction
     data class UpdateQuickSettings(val layoutMode: MediaLayoutMode, val sort: Sort) : VaultAction
+    data object Lock : VaultAction
 }
 
 sealed interface VaultEvent {
