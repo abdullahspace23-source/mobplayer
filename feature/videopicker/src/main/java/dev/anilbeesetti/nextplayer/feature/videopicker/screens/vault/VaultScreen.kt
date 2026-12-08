@@ -108,6 +108,19 @@ fun VaultScreen(viewModel: VaultViewModel) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(viewModel) { onDispose { if ((context as? android.app.Activity)?.isChangingConfigurations != true) viewModel.onAction(VaultAction.Lock) } }
+    DisposableEffect(context) {
+        val callbacks = object : android.content.ComponentCallbacks2 {
+            override fun onTrimMemory(level: Int) {
+                if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) viewModel.onAction(VaultAction.Lock)
+            }
+
+            override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {}
+
+            override fun onLowMemory() {}
+        }
+        context.applicationContext.registerComponentCallbacks(callbacks)
+        onDispose { context.applicationContext.unregisterComponentCallbacks(callbacks) }
+    }
 
     LaunchedEffect(
         key1 = lifecycleOwner,
