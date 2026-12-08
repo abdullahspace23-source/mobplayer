@@ -712,6 +712,10 @@ class PlayerActivity : ComponentActivity() {
     }
     override fun onStop() {
         super.onStop()
+        if (intent.getBooleanExtra("vault_playback", false) && !isFinishing && !isChangingConfigurations) {
+            finishAndStopPlayerSession()
+            return
+        }
         if (!isFinishing && !isChangingConfigurations && !playerApi.launchInBackground) {
             mediaController?.pause()
         }
