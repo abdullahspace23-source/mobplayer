@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
@@ -218,6 +219,7 @@ fun ControlsBottomView(
                 }
             }
             PlayerSeekbar(
+                modifier = Modifier.offset(y = 8.dp),
                 position = progressState.currentPositionMs.toFloat(),
                 duration = progressState.durationMs.toFloat(),
                 chapters = chaptersState.chapters,
