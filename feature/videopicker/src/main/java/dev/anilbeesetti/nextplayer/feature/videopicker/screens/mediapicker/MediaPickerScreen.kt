@@ -805,7 +805,7 @@ private fun HideFlowDialogs(
         HideFlowState.Idle -> Unit
 
         HideFlowState.Processing -> {
-            VaultProgressDialog(message = stringResource(R.string.hiding_videos_in_progress))
+            //VaultProgressDialog(message = stringResource(R.string.hiding_videos_in_progress))
         }
 
         is HideFlowState.ConfirmHide -> {
