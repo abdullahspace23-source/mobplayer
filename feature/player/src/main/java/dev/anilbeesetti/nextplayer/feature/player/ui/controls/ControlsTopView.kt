@@ -98,7 +98,7 @@ color = Color.White,
             ) {
                 Text(
                     text = stringResource((videoDecoderMode ?: DecoderMode.FFMPEG).labelRes),
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.labelLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(dev.anilbeesetti.nextplayer.feature.player.R.font.title_font))),
                     maxLines = 1,
                 )
             }
