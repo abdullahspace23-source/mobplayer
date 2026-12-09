@@ -219,7 +219,7 @@ fun ControlsBottomView(
                 }
             }
             PlayerSeekbar(
-                modifier = Modifier.offset(y = 8.dp),
+                modifier = Modifier.offset(y = 10.dp),
                 position = progressState.currentPositionMs.toFloat(),
                 duration = progressState.durationMs.toFloat(),
                 chapters = chaptersState.chapters,
