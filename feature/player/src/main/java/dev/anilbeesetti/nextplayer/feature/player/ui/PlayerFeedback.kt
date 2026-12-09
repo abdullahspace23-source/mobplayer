@@ -60,13 +60,13 @@ internal fun InfoView(
     ) {
         Text(
             style = if (info.contains("\n")) textStyle.copy(fontSize = 50.sp, fontFamily = FontFamily(Font(R.font.player_title))) else textStyle,
-            text = info.substringBefore("\n"),
+            text = if (info.contains("\n")) info.substringAfter("\n").removeSurrounding("[", "]") else info,
             color = Color.White,
             textAlign = TextAlign.Center,
         )
         if (info.contains("\n")) {
     Text(
-        text = info.substringAfter("\n"),
+        text = "[" + info.substringBefore("\n") + "]",
         style = textStyle.copy(fontSize = 32.sp, fontFamily = FontFamily(Font(R.font.player_title))),
         color = Color.White,
         textAlign = TextAlign.Center,
