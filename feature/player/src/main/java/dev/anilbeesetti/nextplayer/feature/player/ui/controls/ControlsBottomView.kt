@@ -207,10 +207,10 @@ fun ControlsBottomView(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        PlaybackSpeedButton(
+                        /*PlaybackSpeedButton(
                             player = player,
                             onClick = onPlaybackSpeedClick,
-                        )
+                        ) */
 
                         if (!isTv) {
                             RotateButton()
