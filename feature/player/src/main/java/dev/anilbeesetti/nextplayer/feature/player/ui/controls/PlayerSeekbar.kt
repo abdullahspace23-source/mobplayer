@@ -329,7 +329,7 @@ private fun SimpleSlider(
                         4.dp,
                         shape = CircleShape,
                     )
-                    .background(Color(0xFFFE0032))
+                    .background(Color.White)
                     .then(
                         other = if (isFocused) {
                             Modifier.border(
