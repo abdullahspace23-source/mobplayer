@@ -112,6 +112,7 @@ fun ControlsTopView(
                     contentDescription = null,
                 )
             }
+            speedButton()
         }
     }
 }
