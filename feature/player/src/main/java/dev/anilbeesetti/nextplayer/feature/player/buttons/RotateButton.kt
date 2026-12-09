@@ -18,7 +18,7 @@ fun RotateButton(modifier: Modifier = Modifier) {
         modifier = modifier,
         enabled = rotationState != null,
         onClick = { rotationState?.rotate() },
-        containerColor = PlayerButtonBlackAlpha,
+        
         contentPadding = PaddingValues(8.dp),
     ) {
         Icon(
