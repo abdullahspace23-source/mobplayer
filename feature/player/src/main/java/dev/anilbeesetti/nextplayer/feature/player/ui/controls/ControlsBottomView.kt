@@ -98,7 +98,7 @@ fun ControlsBottomView(
         val useCompactControls = maxWidth < 600.dp && !isTv
         Column(
             modifier = Modifier
-                .padding(systemBarsPadding.copy(top = 0.dp))
+                .padding(systemBarsPadding.copy(top = 0.dp, bottom = 0.dp))
                 .padding(horizontal = 16.dp)
                 .padding(top = 16.dp)
                 .padding(
