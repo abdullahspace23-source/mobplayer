@@ -69,6 +69,7 @@ fun PlayerControls(
                     onSubtitleClick = { onShowOverlay(OverlayView.SUBTITLE_SELECTOR) },
                     onPlaylistClick = { onShowOverlay(OverlayView.PLAYLIST) },
                     onBackClick = onBackClick,
+                    speedButton = { PlaybackSpeedButton(player = player, onClick = { onShowOverlay(OverlayView.PLAYBACK_SPEED) }) },
                 )
             }
             Spacer(modifier = Modifier.weight(weight = 1f))
