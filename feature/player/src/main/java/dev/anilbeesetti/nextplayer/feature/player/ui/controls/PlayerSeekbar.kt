@@ -320,7 +320,7 @@ private fun SimpleSlider(
         valueRange = valueRange,
         onValueChange = onValueChange,
         onValueChangeFinished = onValueChangeFinished,
-        modifier = modifier.height(14.dp),
+        modifier = modifier.height(24.dp),
         thumb = {
             Box(
                 modifier = Modifier
