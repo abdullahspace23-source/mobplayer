@@ -162,6 +162,7 @@ fun VideoListItem(
                 },
                 maxLines = 2,
                 style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading),
+                color = if (isRecentlyPlayedVideo && preferences.markLastPlayedMedia) MaterialTheme.colorScheme.primary else Color.Unspecified,
                 overflow = TextOverflow.Ellipsis,
             )
         },
