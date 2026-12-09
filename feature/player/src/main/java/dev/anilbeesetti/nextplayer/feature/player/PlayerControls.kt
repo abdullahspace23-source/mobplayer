@@ -116,7 +116,7 @@ fun PlayerControls(
             seekGestureState.seekAmount != null -> InfoView(
                 info =
                     "${seekGestureState.seekAmountFormatted}\n" +
-                        "[${seekGestureState.seekToPositionFormatted}]",
+                        "[${seekGestureState.seekToPositionFormated}]",
             )
 
             videoZoomAndContentScaleState.isZooming -> InfoView(
