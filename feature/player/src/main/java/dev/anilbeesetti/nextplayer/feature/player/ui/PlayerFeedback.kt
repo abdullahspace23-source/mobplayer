@@ -32,6 +32,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import dev.anilbeesetti.nextplayer.feature.player.R
 import dev.anilbeesetti.nextplayer.core.ui.R as coreUiR
 import dev.anilbeesetti.nextplayer.core.ui.extensions.copy
 import dev.anilbeesetti.nextplayer.feature.player.extensions.formatted
@@ -55,11 +59,19 @@ internal fun InfoView(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
-            text = info,
-            style = textStyle,
+            style = if (info.contains("\n")) textStyle.copy(fontSize = 50.sp, fontFamily = FontFamily(Font(R.font.player_title))) else textStyle,
+            text = info.substringBefore("\n"),
             color = Color.White,
             textAlign = TextAlign.Center,
         )
+        if (info.contains("\n")) {
+    Text(
+        text = info.substringAfter("\n"),
+        style = textStyle.copy(fontSize = 32.sp, fontFamily = FontFamily(Font(R.font.player_title))),
+        color = Color.White,
+        textAlign = TextAlign.Center,
+    )
+        }
     }
 }
 
