@@ -56,7 +56,7 @@ fun List<Video>.recentPlayed(): Video? =
     filter { it.lastPlayedAt != null }.sortedByDescending { it.lastPlayedAt?.time }.firstOrNull()
 
 fun Video.isNew(nowMillis: Long = System.currentTimeMillis(), thresholdDays: Int = 7): Boolean {
-    if (lastPlayedAt != null || thresholdDays <= 0) return false
+    if (lastPlayedAt != null || (playbackPosition ?: 0L) > 0L || thresholdDays <= 0) return false
     val addedAtMillis = dateAdded * 1000L
     return nowMillis - addedAtMillis in 0..(thresholdDays * 24L * 60L * 60L * 1000L)
 }
