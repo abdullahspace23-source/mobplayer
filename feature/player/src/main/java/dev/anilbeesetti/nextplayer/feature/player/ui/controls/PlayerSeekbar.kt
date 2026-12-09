@@ -329,7 +329,7 @@ private fun SimpleSlider(
                         4.dp,
                         shape = CircleShape,
                     )
-                    .background(Color.White)
+                    .background(Color(0xFFFE0032))
                     .then(
                         other = if (isFocused) {
                             Modifier.border(
@@ -353,14 +353,14 @@ private fun SimpleSlider(
                         valueRange.endInclusive,
                     )
                     .clip(MaterialTheme.shapes.extraSmall)
-                    .background(Color.White.copy(alpha = 0.5f)),
+                    .background(Color.White.copy(alpha = 0.3f)),
             ) {
                 if (valueRange.endInclusive > 0f) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth(fraction = value / valueRange.endInclusive)
                             .height(4.dp)
-                            .background(MaterialTheme.colorScheme.primary),
+                            .background(Color(0xFFFE0032)),
                     )
                 }
             }
