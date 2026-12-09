@@ -32,7 +32,7 @@ fun PlaybackSpeedButton(player: Player?, onClick: () -> Unit, modifier: Modifier
         modifier = modifier.semantics { contentDescription = description },
         enabled = state.isEnabled,
         onClick = onClick,
-        containerColor = PlayerButtonBlackAlpha,
+       
         contentPadding = PaddingValues(4.dp),
     ) {
         Box(
