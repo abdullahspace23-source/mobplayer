@@ -43,6 +43,7 @@ fun PlaybackSpeedButton(player: Player?, onClick: () -> Unit, modifier: Modifier
                 text = state.playbackSpeed.round(decimalPlaces = 2).toString(),
                 style = MaterialTheme.typography.labelLarge.copy(
                     color = LocalContentColor.current,
+fontFamily = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(dev.anilbeesetti.nextplayer.feature.player.R.font.title_font)),
                     textAlign = TextAlign.Center,
                 ),
                 maxLines = 1,
