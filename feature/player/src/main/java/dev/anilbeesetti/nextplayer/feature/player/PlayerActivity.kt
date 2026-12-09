@@ -717,7 +717,17 @@ class PlayerActivity : ComponentActivity() {
             return
         }
         if (!isFinishing && !isChangingConfigurations && !playerApi.launchInBackground) {
+            wasPlayingBeforeStop = mediaController?.isPlaying == true
             mediaController?.pause()
+        }
+    }
+    private var wasPlayingBeforeStop = false
+
+    override fun onStart() {
+        super.onStart()
+        if (wasPlayingBeforeStop) {
+            wasPlayingBeforeStop = false
+            mediaController?.play()
         }
     }
 }
