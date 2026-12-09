@@ -111,7 +111,8 @@ fun ControlsBottomView(
             Row(
                 modifier = Modifier
                     .focusProperties { onEnter = { timeButtonFocusRequester.requestFocus() } }
-                    .focusGroup(),
+                    .focusGroup()
+.offset(y = 10.dp),
                 verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
