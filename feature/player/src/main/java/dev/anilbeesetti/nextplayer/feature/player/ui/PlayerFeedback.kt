@@ -183,7 +183,7 @@ internal fun BoxScope.PlayerVerticalGestureIndicators(
             .padding(start = 0.dp, top = 24.dp, end = 24.dp, bottom = 24.dp),
     ) {
         AnimatedVisibility(
-            modifier = Modifier.align(Alignment.CenterStart).offset(x = (-12).dp),
+            modifier = Modifier.align(Alignment.CenterStart).offset(x = (-4).dp),
             visible = activeGesture == VerticalGesture.VOLUME,
             enter = fadeIn(animationSpec = tween(durationMillis = 60)),
             exit = fadeOut(animationSpec = tween(durationMillis = 60)),
