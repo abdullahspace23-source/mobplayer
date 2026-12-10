@@ -87,7 +87,7 @@ color = Color.White,
             modifier = Modifier.weight(weight = 1f).padding(top = 8.dp),
         )
 
-        Row(
+        Row(modifier = Modifier.offset(y = (-4).dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
