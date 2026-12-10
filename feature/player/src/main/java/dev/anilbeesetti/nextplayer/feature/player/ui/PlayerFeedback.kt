@@ -180,7 +180,7 @@ internal fun BoxScope.PlayerVerticalGestureIndicators(
                     bottom = 0.dp,
                 ),
             )
-            .padding(24.dp),
+            .padding(8.dp),
     ) {
         AnimatedVisibility(
             modifier = Modifier.align(Alignment.CenterStart),
