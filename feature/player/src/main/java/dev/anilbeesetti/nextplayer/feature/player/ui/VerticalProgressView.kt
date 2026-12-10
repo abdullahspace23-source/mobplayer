@@ -72,7 +72,7 @@ fun VerticalProgressView(
             BasicText(
                 text = normalizedValue.toString(),
                 style = MaterialTheme.typography.labelLarge.copy(
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = Color.White,
                 ),
                 autoSize = TextAutoSize.StepBased(
                     maxFontSize = MaterialTheme.typography.labelLarge.fontSize,
@@ -82,26 +82,26 @@ fun VerticalProgressView(
         Box(
             modifier = Modifier
                 .weight(weight = 1f)
-                .width(width = width)
+                .width(width = 6.dp)
                 .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.surfaceVariant),
+                .background(Color(0xFF7A7A7A)),
             contentAlignment = Alignment.BottomCenter,
         ) {
             Box(
                 modifier = Modifier
-                    .width(width = width)
+                    .width(width = 6.dp)
                     .fillMaxHeight(fraction = fillFraction)
                     .background(
                         color = if (isBoostActive) {
                             boostColor
                         } else {
-                            MaterialTheme.colorScheme.primary
+                            Color.White
                         },
                     ),
             )
         }
         Box(
-            modifier = Modifier.size(size = width),
+            modifier = Modifier.size(0.dp),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
