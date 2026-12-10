@@ -59,7 +59,7 @@ fun VerticalProgressView(
 
     Column(
         modifier = modifier
-            .heightIn(max = 212.3.dp)
+            .heightIn(max = 208.05.dp)
             .clip(shape = CircleShape)
             .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -82,14 +82,14 @@ fun VerticalProgressView(
         Box(
             modifier = Modifier
                 .weight(weight = 1f)
-                .width(width = 8.58.dp)
+                .width(width = 9.01.dp)
                 .clip(MaterialTheme.shapes.medium)
                 .background(Color(0xFF7A7A7A)),
             contentAlignment = Alignment.BottomCenter,
         ) {
             Box(
                 modifier = Modifier
-                    .width(width = 8.58.dp)
+                    .width(width = 9.01.dp)
                     .fillMaxHeight(fraction = fillFraction)
                     .background(
                         color = if (isBoostActive) {
