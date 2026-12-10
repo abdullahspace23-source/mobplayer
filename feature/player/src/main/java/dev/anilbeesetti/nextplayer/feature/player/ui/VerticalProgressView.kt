@@ -59,7 +59,7 @@ fun VerticalProgressView(
 
     Column(
         modifier = modifier
-            .heightIn(max = 300.dp)
+            .heightIn(max = 240.dp)
             .clip(shape = CircleShape)
             .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
