@@ -107,13 +107,13 @@ color = Color.White,
             PlayerButton(onClick = onAudioClick) {
                 Icon(
                     painter = painterResource(R.drawable.ic_audio_track),
-                    contentDescription = null,
+                    contentDescription = null, modifier = Modifier.size(27.dp),
                 )
             }
             PlayerButton(onClick = onSubtitleClick) {
                 Icon(
                     painter = painterResource(R.drawable.ic_subtitle_track),
-                    contentDescription = null,
+                    contentDescription = null, modifier = Modifier.size(27.dp),
                 )
             }
             speedButton()
