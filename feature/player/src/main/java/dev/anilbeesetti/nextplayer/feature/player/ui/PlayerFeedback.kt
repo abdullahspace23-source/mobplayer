@@ -1,5 +1,5 @@
 package dev.anilbeesetti.nextplayer.feature.player.ui
-
+import androidx.compose.foundation.layout.offset
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -180,10 +180,10 @@ internal fun BoxScope.PlayerVerticalGestureIndicators(
                     bottom = 0.dp,
                 ),
             )
-            .padding(start = 4.dp, top = 24.dp, end = 24.dp, bottom = 24.dp),
+            .padding(start = 0.dp, top = 24.dp, end = 24.dp, bottom = 24.dp),
     ) {
         AnimatedVisibility(
-            modifier = Modifier.align(Alignment.CenterStart),
+            modifier = Modifier.align(Alignment.CenterStart).offset(x = (-12).dp),
             visible = activeGesture == VerticalGesture.VOLUME,
             enter = fadeIn(animationSpec = tween(durationMillis = 60)),
             exit = fadeOut(animationSpec = tween(durationMillis = 60)),
