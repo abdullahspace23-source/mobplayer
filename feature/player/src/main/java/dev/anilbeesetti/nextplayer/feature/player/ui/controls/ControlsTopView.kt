@@ -81,7 +81,7 @@ fun ControlsTopView(
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Simple, fontFamily = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(dev.anilbeesetti.nextplayer.feature.player.R.font.title_font))),
-            fontSize = 18.5.sp,
+            fontSize = 18.7.sp,
 color = Color.White,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
