@@ -303,12 +303,12 @@ modifier = Modifier.size(29.dp),
                     }
                     PlayerButton(
                         modifier = Modifier.align(Alignment.CenterEnd),
-                        onClick = onPlaylistClick,
+                        onClick = onPlaylistClick, containerColor = PlayerButtonBlackAlpha, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                     ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_playlist),
-                            contentDescription = null,
-                            modifier = Modifier.size(29.dp),
+                        Text(
+                            text = "More videos",
+                            color = androidx.compose.ui.graphics.Color.White,
+                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                 }
