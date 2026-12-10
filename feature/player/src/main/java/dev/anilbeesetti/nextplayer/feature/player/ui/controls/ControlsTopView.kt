@@ -80,7 +80,7 @@ fun ControlsTopView(
         }
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Simple, textGeometricTransform = androidx.compose.ui.text.style.TextGeometricTransform(scaleX = 0.9f), fontFamily = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(dev.anilbeesetti.nextplayer.feature.player.R.font.title_font))),
+            style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Simple, textGeometricTransform = androidx.compose.ui.text.style.TextGeometricTransform(scaleX = 0.93f), fontFamily = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(dev.anilbeesetti.nextplayer.feature.player.R.font.title_font))),
             fontSize = 17.6.sp,
 color = Color.White,
             maxLines = 2,
