@@ -711,13 +711,13 @@ class PlayerActivity : ComponentActivity() {
         onWindowAttributesChangedListener.remove(listener)
     }
     override fun onStop() {
-        super.onStop(); getSharedPreferences("dbg", 0).edit().putString("stop", "fin=" + isFinishing + " cfg=" + isChangingConfigurations + " bg=" + playerApi.launchInBackground + " playing=" + mediaController?.isPlaying).apply()
+        val playingNow = mediaController?.isPlaying == true; super.onStop(); getSharedPreferences("dbg", 0).edit().putString("stop", "fin=" + isFinishing + " playing=" + playingNow + " ctrl=" + (mediaController != null)).apply()
         if (intent.getBooleanExtra("vault_playback", false) && !isFinishing && !isChangingConfigurations) {
             finishAndStopPlayerSession()
             return
         }
         if (!isFinishing && !isChangingConfigurations && !playerApi.launchInBackground) {
-            wasPlayingBeforeStop = mediaController?.isPlaying == true
+            wasPlayingBeforeStop = playingNow
             mediaController?.pause()
         }
     }
@@ -725,7 +725,7 @@ class PlayerActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        android.widget.Toast.makeText(this, "start: was=" + wasPlayingBeforeStop + " | " + getSharedPreferences("dbg", 0).getString("stop", "none"), android.widget.Toast.LENGTH_LONG).show(); if (wasPlayingBeforeStop) {
+        android.widget.Toast.makeText(this, "start: was=" + wasPlayingBeforeStop + " ctrl=" + (mediaController != null) + " | " + getSharedPreferences("dbg", 0).getString("stop", "none"), android.widget.Toast.LENGTH_LONG).show(); if (wasPlayingBeforeStop) {
             wasPlayingBeforeStop = false
             mediaController?.play()
         }
