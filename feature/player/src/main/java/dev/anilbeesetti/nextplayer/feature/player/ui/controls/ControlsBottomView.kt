@@ -1,6 +1,9 @@
 package dev.anilbeesetti.nextplayer.feature.player.ui.controls
 
 import androidx.annotation.OptIn
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -303,13 +306,24 @@ modifier = Modifier.size(29.dp),
                     }
                     PlayerButton(
                         modifier = Modifier.align(Alignment.CenterEnd),
-                        onClick = onPlaylistClick, containerColor = PlayerButtonBlackAlpha, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                    ) {
+                        onClick = onPlaylistClick, containerColor = PlayerButtonBlackAlpha, contentPadding = PaddingValues(5.dp),
+                    ) { Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = "More videos",
                             color = androidx.compose.ui.graphics.Color.White,
-                            style = MaterialTheme.typography.labelLarge,
+                            style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 9.dp),
                         )
+val list = player?.let { dev.anilbeesetti.nextplayer.feature.player.state.rememberPlaylistState(player = it) }
+val next = list?.let { it.currentMediaItemIndex + 1 }
+if (list != null && next != null && next < list.mediaItemCount) {
+    coil3.compose.AsyncImage(
+        model = list.getMediaItemAt(index = next).mediaId,
+        contentDescription = null,
+        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+        modifier = Modifier.size(width = 52.dp, height = 32.dp).clip(RoundedCornerShape(8.dp)).border(1.5.dp, androidx.compose.ui.graphics.Color.White, RoundedCornerShape(8.dp)),
+    )
+}
+}
                     }
                 }
             }
