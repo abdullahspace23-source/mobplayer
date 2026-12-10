@@ -74,7 +74,7 @@ fun ControlsTopView(
         PlayerButton(onClick = onBackClick) {
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_left),
-                contentDescription = null,
+                contentDescription = null, modifier = Modifier.size(29.dp),
             )
         }
         Text(
