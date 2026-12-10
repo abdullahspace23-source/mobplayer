@@ -717,7 +717,7 @@ class PlayerActivity : ComponentActivity() {
             return
         }
         if (!isFinishing && !isChangingConfigurations && !playerApi.launchInBackground) {
-            wasPlayingBeforeStop = mediaController?.isPlaying == true
+            wasPlayingBeforeStop = mediaController?.isPlaying == true; android.widget.Toast.makeText(this, "stop: playing=" + wasPlayingBeforeStop, android.widget.Toast.LENGTH_LONG).show()
             mediaController?.pause()
         }
     }
@@ -725,7 +725,7 @@ class PlayerActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (wasPlayingBeforeStop) {
+        android.widget.Toast.makeText(this, "start: was=" + wasPlayingBeforeStop, android.widget.Toast.LENGTH_LONG).show(); if (wasPlayingBeforeStop) {
             wasPlayingBeforeStop = false
             mediaController?.play()
         }
