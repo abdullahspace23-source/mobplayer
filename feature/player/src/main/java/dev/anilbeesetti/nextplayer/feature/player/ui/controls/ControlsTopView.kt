@@ -68,7 +68,7 @@ fun ControlsTopView(
             .padding(top = extraTopPadding)
             .focusProperties { onEnter = { firstControlFocusRequester.requestFocus() } }
             .focusGroup(),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         PlayerButton(onClick = onBackClick) {
