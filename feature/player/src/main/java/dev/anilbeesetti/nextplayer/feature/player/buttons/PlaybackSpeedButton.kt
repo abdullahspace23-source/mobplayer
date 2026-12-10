@@ -48,7 +48,7 @@ fontFamily = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.f
                 ),
                 maxLines = 1,
                 autoSize = TextAutoSize.StepBased(
-                    maxFontSize = MaterialTheme.typography.labelLarge.fontSize,
+                    maxFontSize = 15.4.sp,
                     minFontSize = 6.sp,
                     stepSize = 0.5.sp,
                 ),
