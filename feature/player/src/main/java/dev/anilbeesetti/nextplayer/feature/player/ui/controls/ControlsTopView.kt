@@ -100,20 +100,20 @@ color = Color.White,
             ) {
                 Text(
                     text = stringResource((videoDecoderMode ?: DecoderMode.FFMPEG).labelRes),
-                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.4.sp, fontFamily = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(dev.anilbeesetti.nextplayer.feature.player.R.font.title_font))),
+                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 18.48.sp, fontFamily = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(dev.anilbeesetti.nextplayer.feature.player.R.font.title_font))),
                     maxLines = 1,
                 )
             }
             PlayerButton(onClick = onAudioClick) {
                 Icon(
                     painter = painterResource(R.drawable.ic_audio_track),
-                    contentDescription = null, modifier = Modifier.size(27.dp),
+                    contentDescription = null, modifier = Modifier.size(24.3.dp),
                 )
             }
             PlayerButton(onClick = onSubtitleClick) {
                 Icon(
                     painter = painterResource(R.drawable.ic_subtitle_track),
-                    contentDescription = null, modifier = Modifier.size(27.dp),
+                    contentDescription = null, modifier = Modifier.size(24.3.dp),
                 )
             }
             speedButton()
