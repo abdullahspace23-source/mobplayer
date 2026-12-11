@@ -72,7 +72,7 @@ fun ControlsTopView(
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        PlayerButton(onClick = onBackClick) {
+        PlayerButton(modifier = Modifier.offset(y = (-3.52).dp), onClick = onBackClick) {
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_left),
                 contentDescription = null, modifier = Modifier.size(29.dp),
