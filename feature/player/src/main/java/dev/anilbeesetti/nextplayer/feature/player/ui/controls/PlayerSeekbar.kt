@@ -347,7 +347,7 @@ private fun SimpleSlider(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(4.dp)
+                    .height(4.8.dp)
                     .chapterGaps(
                         chapters = chapters,
                         valueRange.endInclusive,
@@ -359,7 +359,7 @@ private fun SimpleSlider(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth(fraction = value / valueRange.endInclusive)
-                            .height(4.dp)
+                            .height(4.8.dp)
                             .background(Color(0xFFFE0032)),
                     )
                 }
