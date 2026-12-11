@@ -72,7 +72,7 @@ fun ControlsTopView(
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        PlayerButton(modifier = Modifier.offset(y = (-5.28).dp), onClick = onBackClick) {
+        PlayerButton(modifier = Modifier.offset(y = (-6.34).dp), onClick = onBackClick) {
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_left),
                 contentDescription = null, modifier = Modifier.size(29.dp),
@@ -85,7 +85,7 @@ fun ControlsTopView(
 color = Color.White,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(weight = 1f).padding(top = 0.9.dp),
+            modifier = Modifier.weight(weight = 1f).padding(top = 0.9.dp).offset(y = (-1.06).dp),
         )
 
         Row(modifier = Modifier.offset(y = (-11.94).dp),
