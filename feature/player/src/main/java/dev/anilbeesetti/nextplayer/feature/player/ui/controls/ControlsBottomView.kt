@@ -306,12 +306,12 @@ modifier = Modifier.size(29.dp),
                     }
                     PlayerButton(
                         modifier = Modifier.align(Alignment.CenterEnd),
-                        onClick = onPlaylistClick, containerColor = PlayerButtonBlackAlpha, contentPadding = PaddingValues(5.dp),
+                        onClick = onPlaylistClick, containerColor = PlayerButtonBlackAlpha, contentPadding = PaddingValues(5.5.dp),
                     ) { Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = "More videos",
                             color = androidx.compose.ui.graphics.Color.White,
-                            style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 9.dp),
+                            style = MaterialTheme.typography.labelLarge.copy(fontSize = MaterialTheme.typography.labelLarge.fontSize * 1.1f), modifier = Modifier.padding(horizontal = 9.9.dp),
                         )
 val list = player?.let { dev.anilbeesetti.nextplayer.feature.player.state.rememberPlaylistState(player = it) }
 val next = list?.let { it.currentMediaItemIndex + 1 }
@@ -320,7 +320,7 @@ if (list != null && next != null && next < list.mediaItemCount) {
         model = list.getMediaItemAt(index = next).mediaId,
         contentDescription = null,
         contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-        modifier = Modifier.size(width = 52.dp, height = 32.dp).clip(RoundedCornerShape(8.dp)).border(1.5.dp, androidx.compose.ui.graphics.Color.White, RoundedCornerShape(8.dp)),
+        modifier = Modifier.size(width = 57.2.dp, height = 35.2.dp).clip(RoundedCornerShape(8.dp)).border(1.5.dp, androidx.compose.ui.graphics.Color.White, RoundedCornerShape(8.dp)),
     )
 }
 }
