@@ -9,6 +9,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -96,7 +97,7 @@ internal fun PlayerSeekbar(
             isFocused = it.isFocused
         }
     CompositionLocalProvider(value = LocalLayoutDirection provides LayoutDirection.Ltr) {
-        if (useMaterialYouControls) {
+        if (true) {
             MaterialYouSlider(
                 modifier = focusModifier,
                 isFocused = isFocused,
@@ -132,17 +133,17 @@ private fun MaterialYouSlider(
     isFocused: Boolean = false,
     chapters: List<Chapter> = emptyList(),
 ) {
-    val primaryColor = MaterialTheme.colorScheme.primary
+    val primaryColor = Color.White
     val interactionSource = remember { MutableInteractionSource() }
     val trackHeight = 8.dp
     val thumbWidth = 4.dp
-    val trackThumbGapWidth = 12.dp
+    val trackThumbGapWidth = 8.dp
     val focusedThumbWidth by animateDpAsState(
         targetValue = if (isFocused) 10.dp else thumbWidth,
         label = "thumbWidth",
     )
     val focusedThumbHeight by animateDpAsState(
-        targetValue = if (isFocused) 24.dp else 20.dp,
+        targetValue = if (isFocused) 48.dp else 44.dp,
         label = "thumbHeight",
     )
 
@@ -154,8 +155,7 @@ private fun MaterialYouSlider(
         interactionSource = interactionSource,
         modifier = modifier.size(24.dp),
         track = { sliderState ->
-            val disabledAlpha = 0.4f
-
+            val disabledAlpha = 0.5f
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -236,13 +236,14 @@ private fun MaterialYouSlider(
                         endCornerRadius = insideCornerRadius,
                     )
                 }
-            }
+            drawCircle(color = Color.White, radius = 2.dp.toPx(), center = Offset(size.width - size.height / 2f, size.height / 2f))
+}
         },
         thumb = {
             Box(
                 modifier = Modifier
                     .width(width = focusedThumbWidth)
-                    .height(height = focusedThumbHeight)
+                    .requiredHeight(height = focusedThumbHeight)
                     .background(
                         color = primaryColor,
                         shape = CircleShape,
