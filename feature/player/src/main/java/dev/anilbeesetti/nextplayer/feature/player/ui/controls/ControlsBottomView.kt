@@ -311,7 +311,7 @@ modifier = Modifier.size(29.dp),
                         Text(
                             text = "More videos",
                             color = androidx.compose.ui.graphics.Color.White,
-                            style = MaterialTheme.typography.labelLarge.copy(fontSize = MaterialTheme.typography.labelLarge.fontSize * 1.1f), modifier = Modifier.padding(horizontal = 9.9.dp),
+                            style = MaterialTheme.typography.labelLarge.copy(fontSize = MaterialTheme.typography.labelLarge.fontSize * 1.045f), modifier = Modifier.padding(horizontal = 9.9.dp),
                         )
 val list = player?.let { dev.anilbeesetti.nextplayer.feature.player.state.rememberPlaylistState(player = it) }
 val next = list?.let { it.currentMediaItemIndex + 1 }
