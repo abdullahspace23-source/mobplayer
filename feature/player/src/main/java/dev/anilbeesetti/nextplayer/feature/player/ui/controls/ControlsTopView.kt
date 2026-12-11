@@ -85,10 +85,10 @@ fun ControlsTopView(
 color = Color.White,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(weight = 1f).padding(top = 4.48.dp),
+            modifier = Modifier.weight(weight = 1f).padding(top = 3.58.dp),
         )
 
-        Row(modifier = Modifier.offset(y = (-7.52).dp),
+        Row(modifier = Modifier.offset(y = (-8.65).dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
