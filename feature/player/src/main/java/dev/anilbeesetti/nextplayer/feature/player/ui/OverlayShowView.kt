@@ -28,7 +28,7 @@ fun BoxScope.OverlayShowView(
     onSelectSubtitleClick: () -> Unit = {},
     onSelectAudioClick: () -> Unit = {},
     onSubtitleOptionEvent: (SubtitleOptionsEvent) -> Unit = {},
-    onVideoContentScaleChanged: (VideoContentScale) -> Unit = {},
+        onVideoContentScaleChanged: (VideoContentScale) -> Unit = {}, onDecoderClick: () -> Unit = {},
 ) {
     Box(
         modifier = Modifier
@@ -46,7 +46,7 @@ fun BoxScope.OverlayShowView(
         show = overlayView == OverlayView.AUDIO_SELECTOR,
         player = player,
         onSelectAudioClick = onSelectAudioClick,
-        onDismiss = onDismiss,
+                onDismiss = onDismiss, onSwClick = onDecoderClick,
     )
 
     DecoderSelectorView(
