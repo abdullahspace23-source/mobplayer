@@ -42,6 +42,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.paint
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -94,7 +95,7 @@ private fun AboutPreferencesScreenContent(
     val uriHandler = LocalUriHandler.current
 
     val listFocusRequester = rememberTvListFocusRequester()
-    Scaffold(
+    Scaffold(modifier = Modifier.paint(painter = painterResource(R.drawable.magic_bg1), contentScale = androidx.compose.ui.layout.ContentScale.Crop),
         topBar = {
             NextTopAppBar(
                 title = stringResource(id = R.string.about_name),
@@ -114,7 +115,7 @@ private fun AboutPreferencesScreenContent(
                 },
             )
         },
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
     ) { innerPadding ->
 Column(
             modifier = Modifier
