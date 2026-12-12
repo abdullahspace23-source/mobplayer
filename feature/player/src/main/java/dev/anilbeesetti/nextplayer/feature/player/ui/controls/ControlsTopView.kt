@@ -92,19 +92,7 @@ color = Color.White,
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            PlayerButton(
-                modifier = Modifier
-                    .semantics { contentDescription = decoderDescription }
-                    .focusRequester(focusRequester = firstControlFocusRequester),
-                onClick = onDecoderClick,
-            ) {
-                Text(
-                    text = stringResource((videoDecoderMode ?: DecoderMode.FFMPEG).labelRes),
-                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 18.48.sp, fontFamily = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(dev.anilbeesetti.nextplayer.feature.player.R.font.title_font))),
-                    maxLines = 1,
-                )
-            }
-            PlayerButton(onClick = onAudioClick) {
+                            PlayerButton(modifier = Modifier.focusRequester(firstControlFocusRequester), onClick = onAudioClick) {
                 Icon(
                     painter = painterResource(R.drawable.ic_audio_track),
                     contentDescription = null, modifier = Modifier.size(24.3.dp),
