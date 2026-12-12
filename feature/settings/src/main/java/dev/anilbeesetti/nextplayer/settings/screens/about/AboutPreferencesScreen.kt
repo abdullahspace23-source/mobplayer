@@ -95,7 +95,7 @@ private fun AboutPreferencesScreenContent(
     val uriHandler = LocalUriHandler.current
 
     val listFocusRequester = rememberTvListFocusRequester()
-    Scaffold(modifier = Modifier.paint(painter = painterResource(R.drawable.magic_bg1), contentScale = androidx.compose.ui.layout.ContentScale.Crop),
+    Scaffold(modifier = Modifier.paint(painter = painterResource(R.drawable.magic_bg2), contentScale = androidx.compose.ui.layout.ContentScale.Crop),
         topBar = {
             NextTopAppBar(
                 title = stringResource(id = R.string.about_name),
