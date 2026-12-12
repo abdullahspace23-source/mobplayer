@@ -112,7 +112,7 @@ fun ControlsBottomView(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Row(
-                modifier = Modifier
+                .padding(start = 11.dp).offset(y = 10.dp),
                     .focusProperties { onEnter = { timeButtonFocusRequester.requestFocus() } }
                     .focusGroup()
 .offset(y = 10.dp),
@@ -220,7 +220,7 @@ fun ControlsBottomView(
                             RotateButton()
                         }
                     }
-                }
+                modifier = Modifier.padding(start = 11.dp).offset(y = 10.dp),
             }
             PlayerSeekbar(
                 modifier = Modifier.offset(y = 10.dp),
