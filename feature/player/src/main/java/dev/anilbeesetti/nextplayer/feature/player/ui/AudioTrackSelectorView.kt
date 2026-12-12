@@ -41,7 +41,7 @@ fun BoxScope.AudioTrackSelectorView(
     show: Boolean,
     player: Player,
     onSelectAudioClick: () -> Unit,
-    onDismiss: () -> Unit,
+        onDismiss: () -> Unit, onSwClick: () -> Unit = {},
 ) {
     val audioTracksState = rememberTracksState(
         player = player,
@@ -61,7 +61,7 @@ fun BoxScope.AudioTrackSelectorView(
     OverlayView(
         modifier = modifier,
         show = show,
-        title = stringResource(R.string.select_audio_track),
+                title = stringResource(R.string.select_audio_track), onSwClick = onSwClick,
     ) {
         Column(
             modifier = Modifier
