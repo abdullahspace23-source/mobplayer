@@ -64,7 +64,7 @@ fun ControlsTopView(
     Row(
         modifier = modifier
             .padding(top = systemBarsPadding.calculateTopPadding())
-            .padding(horizontal = 16.dp)
+            .padding(start = 8.dp, end = 16.dp)
             .padding(bottom = 16.dp)
             .padding(top = extraTopPadding)
             .focusProperties { onEnter = { firstControlFocusRequester.requestFocus() } }
@@ -74,7 +74,7 @@ fun ControlsTopView(
     ) {
         PlayerButton(modifier = Modifier.offset(y = (-6.34).dp), onClick = onBackClick) {
             Icon(
-                painter = painterResource(R.drawable.ic_arrow_left),
+                imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = null, modifier = Modifier.size(29.dp),
             )
         }
@@ -85,7 +85,7 @@ fun ControlsTopView(
 color = Color.White,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(weight = 1f).padding(top = 0.9.dp).offset(y = (-1.06).dp),
+            modifier = Modifier.weight(weight = 1f).padding(top = 0.9.dp).offset(x = (-6).dp, y = (-1.06).dp),
         )
 
         Row(modifier = Modifier.offset(y = (-11.94).dp),
