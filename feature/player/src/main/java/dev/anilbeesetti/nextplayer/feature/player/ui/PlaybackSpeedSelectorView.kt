@@ -77,9 +77,9 @@ fun BoxScope.PlaybackSpeedSelectorView(
             val stepSize = 0.05f
             val steps = ((maxValue - minValue) / stepSize).toInt() - 1
             Row(
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                HoldRepeatTonalIconButton(
+                Text(text = playbackParametersState.speed.toString(decimalPlaces = 2), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.weight(weight = 1f)); HoldRepeatTonalIconButton(
                     onClick = {
                         val newSpeed = (playbackParametersState.speed - stepSize).coerceAtLeast(
                             minimumValue = minValue,
@@ -93,7 +93,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                     )
                 }
 
-                Text(
+                if (false) Text(
                     text = playbackParametersState.speed.toString(decimalPlaces = 2),
                     style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center,
@@ -125,7 +125,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                         hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         playbackParametersState.setPlaybackSpeed(speed = it)
                     },
-                    modifier = Modifier.weight(weight = 1f),
+                    modifier = Modifier.weight(weight = 1f), colors = androidx.compose.material3.SliderDefaults.colors(thumbColor = androidx.compose.ui.graphics.Color.White, activeTrackColor = androidx.compose.ui.graphics.Color.White, inactiveTrackColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.5f)),
                 )
                 IconButton(onClick = { playbackParametersState.setPlaybackSpeed(speed = 1f) }) {
                     Icon(
@@ -135,7 +135,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                 }
             }
             FlowRow(
-                maxItemsInEachRow = 5,
+                maxItemsInEachRow = 3,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -145,7 +145,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                     0.75f,
                     1.0f,
                     1.25f,
-                    1.5f,
+                    1.4f, 1.5f,,
                     1.75f,
                     2.0f,
                     2.5f,
@@ -155,7 +155,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                     6.0f,
                     7.0f,
                     8.0f,
-                ).forEach { speed ->
+                ).filter { it >= 1.0f && it <= 4.0f }.forEach { speed ->
                     Box(
                         modifier = Modifier
                             .clip(shape = CircleShape)
@@ -175,7 +175,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                         Text(
                             text = "${speed}x",
                             style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = androidx.compose.ui.graphics.Color.White,
                         )
                     }
                 }
