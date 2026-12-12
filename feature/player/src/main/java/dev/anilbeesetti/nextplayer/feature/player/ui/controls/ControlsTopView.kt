@@ -74,7 +74,7 @@ fun ControlsTopView(
     ) {
         PlayerButton(modifier = Modifier.offset(y = (-6.34).dp), onClick = onBackClick) {
             Icon(
-                painter = painterResource(R.drawable.ic_yt_back),
+                painter = painterResource(dev.anilbeesetti.nextplayer.feature.player.R.drawable.ic_yt_back),
                 contentDescription = null, modifier = Modifier.size(29.dp),
             )
         }
