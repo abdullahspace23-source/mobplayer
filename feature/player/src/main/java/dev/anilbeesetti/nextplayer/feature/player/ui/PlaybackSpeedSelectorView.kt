@@ -135,7 +135,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                 }
             }
             FlowRow(
-                maxItemsInEachRow = 3,
+                maxItemsInEachRow = 5,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
