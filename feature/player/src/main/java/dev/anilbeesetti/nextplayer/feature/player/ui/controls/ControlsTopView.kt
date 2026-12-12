@@ -74,7 +74,7 @@ fun ControlsTopView(
     ) {
         PlayerButton(modifier = Modifier.offset(y = (-6.34).dp), onClick = onBackClick) {
             Icon(
-                imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowBack,
                 contentDescription = null, modifier = Modifier.size(29.dp),
             )
         }
