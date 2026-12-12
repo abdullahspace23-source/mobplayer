@@ -125,7 +125,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                         hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         playbackParametersState.setPlaybackSpeed(speed = it)
                     },
-                    modifier = Modifier.weight(weight = 1f), colors = androidx.compose.material3.SliderDefaults.colors(thumbColor = androidx.compose.ui.graphics.Color.White, activeTrackColor = androidx.compose.ui.graphics.Color.White, inactiveTrackColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.5f)),
+                    modifier = Modifier.weight(weight = 1f),
                 )
                 IconButton(onClick = { playbackParametersState.setPlaybackSpeed(speed = 1f) }) {
                     Icon(
@@ -176,7 +176,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                         Text(
                             text = "${speed}x",
                             style = MaterialTheme.typography.labelLarge,
-                            color = androidx.compose.ui.graphics.Color.White,
+                            color = MaterialTheme.colorScheme.primary,
                         )
                     }
                 }
