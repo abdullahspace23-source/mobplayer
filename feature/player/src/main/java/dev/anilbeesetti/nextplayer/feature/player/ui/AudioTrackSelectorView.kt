@@ -61,7 +61,7 @@ fun BoxScope.AudioTrackSelectorView(
     OverlayView(
         modifier = modifier,
         show = show,
-                title = stringResource(R.string.select_audio_track), onSwClick = onSwClick,
+                        title = "Audio Track", onSwClick = onSwClick,
     ) {
         Column(
             modifier = Modifier
