@@ -84,7 +84,7 @@ fun BoxScope.OverlayView(
         },
     ) {
         Surface(
-            shape = RoundedCornerShape(16.dp), color = androidx.compose.ui.graphics.Color.Black, contentColor = androidx.compose.ui.graphics.Color.White,
+            shape = RoundedCornerShape(16.dp),
             modifier = modifier
                 .then(
                     other = if (configuration.isPortrait) {
