@@ -95,7 +95,7 @@ private fun AboutPreferencesScreenContent(
     val uriHandler = LocalUriHandler.current
 
     val listFocusRequester = rememberTvListFocusRequester()
-    Scaffold(modifier = Modifier.paint(painter = painterResource(R.drawable.magic_bg2), contentScale = androidx.compose.ui.layout.ContentScale.Crop),
+    Scaffold(
         topBar = {
             NextTopAppBar(
                 title = stringResource(id = R.string.about_name),
@@ -115,7 +115,7 @@ private fun AboutPreferencesScreenContent(
                 },
             )
         },
-        containerColor = androidx.compose.ui.graphics.Color.Transparent,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) { innerPadding ->
 Column(
             modifier = Modifier
