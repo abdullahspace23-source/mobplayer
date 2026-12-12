@@ -112,10 +112,10 @@ fun ControlsBottomView(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Row(
-                .padding(start = 11.dp).offset(y = 10.dp),
+                modifier = Modifier
                     .focusProperties { onEnter = { timeButtonFocusRequester.requestFocus() } }
                     .focusGroup()
-.offset(y = 10.dp),
+.padding(start = 11.dp).offset(y = 10.dp),
                 verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -220,10 +220,10 @@ fun ControlsBottomView(
                             RotateButton()
                         }
                     }
-                modifier = Modifier.padding(start = 11.dp).offset(y = 10.dp),
+                }
             }
             PlayerSeekbar(
-                modifier = Modifier.offset(y = 10.dp),
+                modifier = Modifier.padding(start = 11.dp).offset(y = 10.dp),
                 position = progressState.currentPositionMs.toFloat(),
                 duration = progressState.durationMs.toFloat(),
                 chapters = chaptersState.chapters,
