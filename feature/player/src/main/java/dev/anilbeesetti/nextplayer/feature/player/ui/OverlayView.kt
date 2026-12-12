@@ -114,7 +114,7 @@ fun BoxScope.OverlayView(
                         style = MaterialTheme.typography.headlineSmall,
                     )
                     if (onSwClick != null) {
-                        androidx.compose.material3.TextButton(onClick = onSwClick) {
+                                                androidx.compose.material3.TextButton(onClick = onSwClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp)) {
                             Text(text = "| SW", style = MaterialTheme.typography.headlineSmall)
                         }
                     }
