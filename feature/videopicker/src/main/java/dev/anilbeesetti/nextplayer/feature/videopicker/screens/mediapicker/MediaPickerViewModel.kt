@@ -643,7 +643,7 @@ sealed interface HideFlowState {
 
 sealed interface MediaPickerAction {
     data class MarkSelectedItems(val selectionItems: Set<SelectionItem>, val isNew: Boolean) : MediaPickerAction
-    data class MarkSelectedItems(val selectionItems: Set<SelectionItem>, val isNew: Boolean) : MediaPickerAction
+    
     data object OnNavigateUpClick : MediaPickerAction
     data class OnPlayVideo(val uri: Uri) : MediaPickerAction
     data class OnFolderClick(val folderPath: String) : MediaPickerAction
