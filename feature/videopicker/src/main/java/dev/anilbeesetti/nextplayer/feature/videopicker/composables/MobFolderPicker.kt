@@ -92,14 +92,10 @@ fun MobFolderPickerHost() {
                     Text(verb, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).padding(start = 8.dp))
                     IconButton(onClick = { request.result.complete(null) }) { Icon(NextIcons.Close, contentDescription = "Close") }
                 }
-                Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainer) {
-                    Text("${request.count} item selected", modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
+                                Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Phone Storage" + path.removePrefix(root.path), color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+                    Text("${request.count} item selected", modifier = Modifier.padding(start = 12.dp))
                 }
-                Text(
-                    text = "Phone Storage" + path.removePrefix(root.path),
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(16.dp),
-                )
                 if (Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) {
                     TextButton(onClick = {
                         context.startActivity(
@@ -107,7 +103,7 @@ fun MobFolderPickerHost() {
                         )
                     }) { Text("Allow All files access") }
                 }
-                LazyColumn(modifier = Modifier.weight(1f)) {
+                                Box(modifier = Modifier.weight(1f)) { LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 96.dp)) {
                     items(folders, key = { it.first.path }) { (folder, count) ->
                         Row(
                             modifier = Modifier.fillMaxWidth().clickable { path = folder.path }.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -130,11 +126,11 @@ fun MobFolderPickerHost() {
                         }
                     }
                 }
-                Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = { newName = "" }) { Text("+ New folder") }
+                                Row(modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Button(onClick = { newName = "" }) { Text("+ New folder") }
                     Spacer(modifier = Modifier.weight(1f))
                     Button(onClick = { request.result.complete(path) }) { Text("$verb here") }
-                }
+                } }
             }
         }
     }
