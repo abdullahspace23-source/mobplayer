@@ -55,7 +55,16 @@ data class Video(
 fun List<Video>.recentPlayed(): Video? =
     filter { it.lastPlayedAt != null }.sortedByDescending { it.lastPlayedAt?.time }.firstOrNull()
 
+object NewMarks {
+    @Volatile
+    var values: Map<String, Long> = emptyMap()
+}
+
 fun Video.isNew(nowMillis: Long = System.currentTimeMillis(), thresholdDays: Int = 7): Boolean {
+    NewMarks.values[path]?.let { mark ->
+        if (mark < 0) return false
+        if ((lastPlayedAt?.time ?: 0L) < mark) return true
+    }
     if (lastPlayedAt != null || (playbackPosition ?: 0L) > 0L || thresholdDays <= 0) return false
     val addedAtMillis = dateAdded * 1000L
     return nowMillis - addedAtMillis in 0..(thresholdDays * 24L * 60L * 60L * 1000L)
