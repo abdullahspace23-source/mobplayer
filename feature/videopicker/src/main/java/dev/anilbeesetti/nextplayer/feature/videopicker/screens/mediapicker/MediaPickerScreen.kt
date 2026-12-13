@@ -359,7 +359,7 @@ internal fun MediaPickerScreenContent(
                         selectionManager.selectionItems.isNotEmpty(),
                 contentFocusRequester = focusState.requester,
                 showRenameAction = selectionManager.isSingleVideoSelected || selectionManager.isSingleFolderSelected,
-                                    showInfoAction = selectionManager.isSingleVideoSelected, onPinAction = androidx.compose.ui.platform.LocalContext.current.let { pinContext -> if (selectionManager.selectionItems.all { it is SelectionItem.Folder }) { { dev.anilbeesetti.nextplayer.feature.videopicker.composables.PinnedFolders.toggle(pinContext, selectionManager.selectionItems.filterIsInstance<SelectionItem.Folder>().map { it.path }); selectionManager.exitSelectionMode() } } else null },
+                                                        showInfoAction = selectionManager.isSingleVideoSelected, pinTitle = selectionManager.selectionItems.filterIsInstance<SelectionItem.Folder>().map { it.path }.let { if (it.isNotEmpty() && dev.anilbeesetti.nextplayer.feature.videopicker.composables.PinnedFolders.paths.containsAll(it)) "Unpin" else "Pin" }, onPinAction = androidx.compose.ui.platform.LocalContext.current.let { pinContext -> if (selectionManager.selectionItems.all { it is SelectionItem.Folder }) { { dev.anilbeesetti.nextplayer.feature.videopicker.composables.PinnedFolders.toggle(pinContext, selectionManager.selectionItems.filterIsInstance<SelectionItem.Folder>().map { it.path }); selectionManager.exitSelectionMode() } } else null },
                 showHideAction = selectionManager.selectionItems.isNotEmpty(),
                 onPlayAction = {
                     onAction(MediaPickerAction.PlaySelectedItems(selectionManager.selectionItems))
@@ -1301,7 +1301,7 @@ private fun SelectionActionsSheet(
     modifier: Modifier = Modifier,
     show: Boolean,
     contentFocusRequester: FocusRequester,
-        showRenameAction: Boolean, onPinAction: (() -> Unit)? = null,
+            showRenameAction: Boolean, onPinAction: (() -> Unit)? = null, pinTitle: String = "Pin",
     showInfoAction: Boolean,
     showHideAction: Boolean,
     onPlayAction: () -> Unit,
@@ -1352,7 +1352,7 @@ private fun SelectionActionsSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
-                                    if (onPinAction != null) { SelectionAction(isTv = isTv, imageVector = dev.anilbeesetti.nextplayer.feature.videopicker.composables.PinIcon, title = "Pin / Unpin", onClick = onPinAction) }; if (showRenameAction) {
+                                                        if (onPinAction != null) { SelectionAction(isTv = isTv, imageVector = dev.anilbeesetti.nextplayer.feature.videopicker.composables.PinIcon, title = pinTitle, onClick = onPinAction) }; if (showRenameAction) {
                     SelectionAction(
                         isTv = isTv,
                         imageVector = NextIcons.Edit,
