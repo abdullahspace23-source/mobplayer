@@ -382,7 +382,7 @@ class MediaPickerViewModel(
     private fun transferSelectedItems(selectedItems: Set<SelectionItem>, mode: TransferMode) {
         transferJob = viewModelScope.launch {
             val activeJob = currentCoroutineContext()[Job]
-            val treeUri = systemService.pickFolder() ?: return@launch
+                            val folderPath = dev.anilbeesetti.nextplayer.feature.videopicker.composables.MobFolderPicker.pick(mode, selectedItems.size) ?: return@launch
             val videoUris = selectedItems.toVideoUris()
             if (videoUris.isEmpty()) return@launch
 
@@ -395,11 +395,7 @@ class MediaPickerViewModel(
                 )
             }
 
-            mediaOperationsService.transferMedia(
-                uris = videoUris,
-                folderUri = treeUri,
-                mode = mode,
-            ).catch { error ->
+                            dev.anilbeesetti.nextplayer.feature.videopicker.composables.transferToFolder(context, videoUris, File(folderPath), mode).catch { error ->
                 if (error is CancellationException) throw error
                 showTransferCompleteToast(
                     mode = mode,
