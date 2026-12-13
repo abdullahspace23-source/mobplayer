@@ -407,7 +407,7 @@ internal fun MediaPickerScreenContent(
                     )
                     selectionManager.exitSelectionMode()
                 },
-                onDeleteAction = { showDeleteVideosConfirmation = true },
+                                    onDeleteAction = { showDeleteVideosConfirmation = true }, onMarkAction = { isNew -> onAction(MediaPickerAction.MarkSelectedItems(selectionManager.selectionItems.toSet(), isNew)); selectionManager.exitSelectionMode() },
             )
         },
         floatingActionButton = {
@@ -1312,7 +1312,7 @@ private fun SelectionActionsSheet(
     onMoveAction: () -> Unit,
     onInfoAction: () -> Unit,
     onHideAction: () -> Unit,
-    onDeleteAction: () -> Unit,
+        onDeleteAction: () -> Unit, onMarkAction: (Boolean) -> Unit = {},
 ) {
     val context = LocalContext.current
     val isTv = remember { context.isTelevision }
@@ -1352,7 +1352,8 @@ private fun SelectionActionsSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
-                                                        if (onPinAction != null) { SelectionAction(isTv = isTv, imageVector = dev.anilbeesetti.nextplayer.feature.videopicker.composables.PinIcon, title = pinTitle, onClick = onPinAction) }; if (showRenameAction) {
+                                                                            var showMark by remember { mutableStateOf(false) }; if (showMark) dev.anilbeesetti.nextplayer.feature.videopicker.composables.MarkAsDialog(onDismiss = { showMark = false }, onMark = { showMark = false; onMarkAction(it) }); SelectionAction(isTv = isTv, imageVector = dev.anilbeesetti.nextplayer.feature.videopicker.composables.BrushIcon, title = "Mark as", onClick = { showMark = true })
+                    if (onPinAction != null) { SelectionAction(isTv = isTv, imageVector = dev.anilbeesetti.nextplayer.feature.videopicker.composables.PinIcon, title = pinTitle, onClick = onPinAction) }; if (showRenameAction) {
                     SelectionAction(
                         isTv = isTv,
                         imageVector = NextIcons.Edit,
