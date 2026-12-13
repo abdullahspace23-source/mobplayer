@@ -143,7 +143,7 @@ private fun FolderListItem(
                         .aspectRatio(ratio = 20 / 17f),
                 )
 
-                                    if (folder.path in PinnedFolders.paths) { Icon(imageVector = PinIcon, contentDescription = "Pinned", tint = Color.White, modifier = Modifier.align(Alignment.BottomStart).padding(start = 7.dp, bottom = 6.dp).width(20.dp).height(20.dp)) }; if (preferences.showFolderDurationField) {
+                                                        if (folder.path in PinnedFolders.paths) { Icon(imageVector = PinIcon, contentDescription = "Pinned", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.align(Alignment.BottomStart).padding(start = 7.dp, bottom = 6.dp).width(20.dp).height(20.dp)) }; if (preferences.showFolderDurationField) {
                     InfoChip(
                         text = Utils.formatDurationMillis(folder.totalDuration),
                         modifier = Modifier
@@ -276,7 +276,7 @@ private fun FolderGridItem(
                             .aspectRatio(ratio = 20 / 17f),
                     )
 
-                                            if (folder.path in PinnedFolders.paths) { Icon(imageVector = PinIcon, contentDescription = "Pinned", tint = Color.White, modifier = Modifier.align(Alignment.BottomStart).padding(start = 7.dp, bottom = 6.dp).width(20.dp).height(20.dp)) }; if (preferences.showFolderDurationField) {
+                                                                    if (folder.path in PinnedFolders.paths) { Icon(imageVector = PinIcon, contentDescription = "Pinned", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.align(Alignment.BottomStart).padding(start = 7.dp, bottom = 6.dp).width(20.dp).height(20.dp)) }; if (preferences.showFolderDurationField) {
                         InfoChip(
                             text = Utils.formatDurationMillis(folder.totalDuration),
                             modifier = Modifier
