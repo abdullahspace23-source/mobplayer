@@ -95,7 +95,8 @@ class MediaPickerViewModel(
     private var mediaCollectJob: Job? = null
     private var transferJob: Job? = null
 
-    init {
+        init {
+        dev.anilbeesetti.nextplayer.feature.videopicker.composables.NewMarksStore.load(context)
         if (ContextCompat.checkSelfPermission(
                 context,
                 storagePermission,
@@ -109,7 +110,11 @@ class MediaPickerViewModel(
     }
 
     override fun onAction(action: MediaPickerAction) {
-        when (action) {
+                when (action) {
+            is MediaPickerAction.MarkSelectedItems -> viewModelScope.launch {
+                dev.anilbeesetti.nextplayer.feature.videopicker.composables.NewMarksStore.set(context, action.selectionItems.toVideos().map { it.path }, action.isNew)
+                collectMedia()
+            }
             is MediaPickerAction.OnNavigateUpClick -> output.navigateUp()
 
             is MediaPickerAction.OnPlayVideo -> output.playVideo(action.uri)
@@ -637,6 +642,8 @@ sealed interface HideFlowState {
 }
 
 sealed interface MediaPickerAction {
+    data class MarkSelectedItems(val selectionItems: Set<SelectionItem>, val isNew: Boolean) : MediaPickerAction
+    data class MarkSelectedItems(val selectionItems: Set<SelectionItem>, val isNew: Boolean) : MediaPickerAction
     data object OnNavigateUpClick : MediaPickerAction
     data class OnPlayVideo(val uri: Uri) : MediaPickerAction
     data class OnFolderClick(val folderPath: String) : MediaPickerAction
