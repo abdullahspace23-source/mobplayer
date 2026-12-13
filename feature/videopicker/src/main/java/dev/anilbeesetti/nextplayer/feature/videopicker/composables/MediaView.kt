@@ -68,7 +68,7 @@ fun MediaView(
 ) {
     val haptic = LocalHapticFeedback.current
 
-    val context = LocalContext.current
+        val context = LocalContext.current; androidx.compose.runtime.LaunchedEffect(Unit) { PinnedFolders.load(context) }
     val isTv = remember { context.isTelevision }
     val folderMinWidth = if (isTv) 160.dp else 90.dp
     val videoMinWidth = if (isTv) 240.dp else 130.dp
@@ -132,7 +132,7 @@ fun MediaView(
                 }
             }
             itemsIndexed(
-                items = mediaHolder.folders,
+                                    items = mediaHolder.folders.sortedByDescending { it.path in PinnedFolders.paths },
                 key = { _, folder -> folder.path },
                 span = { _, _ -> GridItemSpan(currentLineSpan = singleFolderSpan) },
             ) { index, folder ->
