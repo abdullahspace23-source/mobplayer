@@ -514,7 +514,7 @@ internal fun MediaPickerScreenContent(
         )
     }
 
-    showRenameActionFor?.let { video ->
+            dev.anilbeesetti.nextplayer.feature.videopicker.composables.MobFolderPickerHost(); showRenameActionFor?.let { video ->
         RenameDialog(
             name = video.displayName,
             onDismiss = { showRenameActionFor = null },
