@@ -1430,7 +1430,7 @@ private fun SelectionActionsSheet(
                         .fillMaxWidth()
                         .background(MaterialTheme.colorScheme.surfaceContainer)
                                                 .padding(0.dp)
-                        .padding(end = 24.dp, bottom = 6.dp),
+                                                .padding(end = 14.dp, bottom = 10.dp),
                         
                 )
         }
