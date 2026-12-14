@@ -1422,7 +1422,7 @@ private fun SelectionActionsSheet(
                 }
                             }
                 Text(
-                                        text = "←←←swipe",
+                                        text = "←←swipe",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = androidx.compose.ui.text.style.TextAlign.End,
