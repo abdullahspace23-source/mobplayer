@@ -1346,7 +1346,8 @@ private fun SelectionActionsSheet(
                     }
                                             .padding(0.dp)
                     .padding(
-                        horizontal = 8.dp,
+                                                    start = 8.dp, end = 8.dp, top = 12.dp,
+                            bottom = 0.dp,
                         vertical = 12.dp,
                     ),
                 verticalAlignment = Alignment.CenterVertically,
@@ -1428,7 +1429,8 @@ private fun SelectionActionsSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(MaterialTheme.colorScheme.surfaceContainer)
-                        .navigationBarsPadding()
+                                                .padding(0.dp)
+                        .padding(end = 24.dp, bottom = 6.dp),
                         .padding(end = 24.dp, bottom = 8.dp),
                 )
         }
