@@ -85,7 +85,7 @@ data class Sort(val by: By, val order: Order) {
         val comparator = when (by) {
             By.TITLE -> videoTitleComparator
             By.LENGTH -> compareBy<Video> { it.duration }.then(comparator = videoTitleComparator)
-            By.PATH -> videoPathComparator
+                        By.PATH -> compareBy<Video> { it.width.toLong() * it.height }.then(comparator = videoTitleComparator)
             By.SIZE -> compareBy<Video> { it.size }.then(comparator = videoTitleComparator)
             By.DATE -> compareBy<Video> { it.dateModified }.then(comparator = videoTitleComparator)
         }
@@ -118,7 +118,7 @@ data class Sort(val by: By, val order: Order) {
                 it.totalDuration
             }.then(comparator = folderNameComparator)
 
-            By.PATH -> folderPathComparator
+                        By.PATH -> folderNameComparator
 
             By.SIZE -> compareBy<Folder> { it.totalSize }.then(comparator = folderNameComparator)
 
