@@ -65,7 +65,7 @@ class SeekGestureState(
         if (!isSeeking) {
             isSeeking = true
             seekStartPosition = player.currentPosition
-            player.setIsScrubbingModeEnabled(enabled = false)
+            player.setIsScrubbingModeEnabled(enabled = true)
         }
 
         val position = value.coerceIn(
@@ -90,7 +90,7 @@ class SeekGestureState(
         seekStartX = offset.x
         seekStartPosition = player.currentPosition
 
-        player.setIsScrubbingModeEnabled(enabled = false)
+        player.setIsScrubbingModeEnabled(enabled = true)
     }
 
     @OptIn(UnstableApi::class)
