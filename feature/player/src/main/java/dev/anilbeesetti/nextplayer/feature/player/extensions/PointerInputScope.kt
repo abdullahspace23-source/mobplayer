@@ -268,7 +268,7 @@ suspend fun PointerInputScope.detectCustomVerticalDragGestures(
         if (!shouldStartGesture(down.position)) return@awaitEachGesture
         var overSlop = 0f
         val drag = awaitVerticalTouchSlopOrCancellation(down.id) { change, over ->
-            change.consume()
+                            if (abs(change.position.x - down.position.x) <= abs(change.position.y - down.position.y) * 0.58f) change.consume()
             overSlop = over
         }
         if (drag != null && currentEvent.changes.count { it.pressed } == 1) {
