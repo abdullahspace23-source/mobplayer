@@ -1344,7 +1344,7 @@ private fun SelectionActionsSheet(
                         focusRestorer(fallback = firstActionFocusRequester).focusGroup()
                             .focusProperties { up = contentFocusRequester }
                     }
-                    .navigationBarsPadding()
+                                            .padding(0.dp)
                     .padding(
                         horizontal = 8.dp,
                         vertical = 12.dp,
@@ -1419,7 +1419,18 @@ private fun SelectionActionsSheet(
                         )
                     }
                 }
-            }
+                            }
+                Text(
+                    text = "← swipe",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .navigationBarsPadding()
+                        .padding(end = 24.dp, bottom = 8.dp),
+                )
         }
     }
 }
