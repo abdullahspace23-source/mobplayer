@@ -257,6 +257,30 @@ installSplashScreen().setKeepOnScreenCondition {
                     }
                 }
             }
+                    var showSplash by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(savedInstanceState == null) }
+            if (showSplash) {
+                LaunchedEffect(Unit) {
+                    kotlinx.coroutines.delay(1200L)
+                    showSplash = false
+                }
+                Box(
+                    modifier = Modifier.fillMaxSize().pointerInput(Unit) {},
+                    contentAlignment = Alignment.Center,
+                ) {
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(dev.anilbeesetti.nextplayer.R.drawable.splash_bg),
+                        contentDescription = null,
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(dev.anilbeesetti.nextplayer.R.drawable.splash_logo),
+                        contentDescription = null,
+                        contentScale = androidx.compose.ui.layout.ContentScale.FillWidth,
+                        modifier = Modifier.fillMaxWidth(0.7f),
+                    )
+                }
+            }
         }
     }
 }
