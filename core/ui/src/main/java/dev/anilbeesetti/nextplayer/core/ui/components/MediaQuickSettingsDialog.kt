@@ -25,6 +25,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import dev.anilbeesetti.nextplayer.core.model.MediaLayoutMode
 import dev.anilbeesetti.nextplayer.core.model.Sort
@@ -128,7 +130,7 @@ fun MediaLayoutAndSortSettings(
                 Sort.By.LENGTH -> R.string.duration to NextIcons.Length
                 Sort.By.DATE -> dateLabel to NextIcons.Calendar
                 Sort.By.SIZE -> R.string.size to NextIcons.Size
-                Sort.By.PATH -> R.string.location to NextIcons.Location
+                                    Sort.By.PATH -> R.string.resolution to ImageVector.vectorResource(R.drawable.ic_4k)
             }
             TextIconToggleButton(
                 text = stringResource(id = label),
@@ -165,7 +167,7 @@ fun MediaLayoutAndSortSettings(
             ) {
                 val ascending = order == Sort.Order.ASCENDING
                 val label = when (sort.by) {
-                    Sort.By.TITLE, Sort.By.PATH -> if (ascending) R.string.a_z else R.string.z_a
+                                        Sort.By.TITLE -> if (ascending) R.string.a_z else R.string.z_a; Sort.By.PATH -> if (ascending) R.string.smallest else R.string.largest
                     Sort.By.LENGTH -> if (ascending) R.string.shortest else R.string.longest
                     Sort.By.SIZE -> if (ascending) R.string.smallest else R.string.largest
                     Sort.By.DATE -> if (ascending) R.string.oldest else R.string.newest
