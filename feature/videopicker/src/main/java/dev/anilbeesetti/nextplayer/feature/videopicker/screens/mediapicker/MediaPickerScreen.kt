@@ -1348,7 +1348,7 @@ private fun SelectionActionsSheet(
                     .padding(
                                                     start = 8.dp, end = 8.dp, top = 12.dp,
                             bottom = 0.dp,
-                        vertical = 12.dp,
+                        
                     ),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly,
@@ -1431,7 +1431,7 @@ private fun SelectionActionsSheet(
                         .background(MaterialTheme.colorScheme.surfaceContainer)
                                                 .padding(0.dp)
                         .padding(end = 24.dp, bottom = 6.dp),
-                        .padding(end = 24.dp, bottom = 8.dp),
+                        
                 )
         }
     }
