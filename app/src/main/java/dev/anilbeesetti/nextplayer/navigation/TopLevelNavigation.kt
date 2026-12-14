@@ -429,7 +429,7 @@ fun NextNavigationBar(
             .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
             .padding(bottom = 12.dp)
             .padding(horizontal = 16.dp)
-            .thenIf(condition = !showFabOnly) { pointerInput(key1 = Unit) {} },
+                            .padding(0.dp),
         contentAlignment = Alignment.BottomCenter,
     ) {
         Row(
