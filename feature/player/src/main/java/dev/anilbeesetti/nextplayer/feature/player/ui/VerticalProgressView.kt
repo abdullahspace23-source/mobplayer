@@ -82,14 +82,14 @@ fun VerticalProgressView(
         Box(
             modifier = Modifier
                 .weight(weight = 1f)
-                .width(width = 8.dp)
+                .width(width = 9.dp)
                 .clip(MaterialTheme.shapes.medium)
                 .background(Color(0xFF7A7A7A)),
             contentAlignment = Alignment.BottomCenter,
         ) {
             Box(
                 modifier = Modifier
-                    .width(width = 8.dp)
+                    .width(width = 9.dp)
                     .fillMaxHeight(fraction = fillFraction)
                     .background(
                         color = if (isBoostActive) {
