@@ -118,7 +118,7 @@ data class Sort(val by: By, val order: Order) {
                 it.totalDuration
             }.then(comparator = folderNameComparator)
 
-                        By.PATH -> folderNameComparator
+             By.PATH -> Comparator<Folder> { _, _ -> 0 }
 
             By.SIZE -> compareBy<Folder> { it.totalSize }.then(comparator = folderNameComparator)
 
