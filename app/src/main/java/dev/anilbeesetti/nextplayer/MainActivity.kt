@@ -115,7 +115,7 @@ class MainActivity : FragmentActivity() {
         var splashDoneAt = 0L
 installSplashScreen().setKeepOnScreenCondition {
     if (viewModel.state.value is MainActivityUiState.Loading) {
-        false
+        true
     } else {
         if (splashDoneAt == 0L) splashDoneAt = android.os.SystemClock.elapsedRealtime()
         android.os.SystemClock.elapsedRealtime() - splashDoneAt < 0L
