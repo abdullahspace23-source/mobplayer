@@ -260,7 +260,7 @@ installSplashScreen().setKeepOnScreenCondition {
                     var showSplash by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(savedInstanceState == null) }
             if (showSplash) {
                 LaunchedEffect(Unit) {
-                    kotlinx.coroutines.delay(1200L)
+                    kotlinx.coroutines.delay(1320L)
                     showSplash = false
                 }
                 Box(
