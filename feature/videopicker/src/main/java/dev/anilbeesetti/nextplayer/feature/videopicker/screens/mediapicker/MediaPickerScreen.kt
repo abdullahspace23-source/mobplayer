@@ -1352,44 +1352,73 @@ private fun SelectionActionsSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
-                                                                            var showMark by remember { mutableStateOf(false) }; if (showMark) dev.anilbeesetti.nextplayer.feature.videopicker.composables.MarkAsDialog(onDismiss = { showMark = false }, onMark = { showMark = false; onMarkAction(it) }); SelectionAction(isTv = isTv, imageVector = dev.anilbeesetti.nextplayer.feature.videopicker.composables.BrushIcon, title = "Mark as", onClick = { showMark = true })
-                    if (onPinAction != null) { SelectionAction(isTv = isTv, imageVector = dev.anilbeesetti.nextplayer.feature.videopicker.composables.PinIcon, title = pinTitle, onClick = onPinAction) }; if (showRenameAction) {
-                    SelectionAction(
-                        isTv = isTv,
-                        imageVector = NextIcons.Edit,
-                        title = stringResource(R.string.rename),
-                        onClick = onRenameAction,
+                                                                                            var showMark by remember { mutableStateOf(false) }
+                if (showMark) {
+                    dev.anilbeesetti.nextplayer.feature.videopicker.composables.MarkAsDialog(
+                        onDismiss = { showMark = false },
+                        onMark = { showMark = false; onMarkAction(it) },
                     )
                 }
-                SelectionAction(
-                    modifier = Modifier.thenIf(condition = isTv) {
-                        focusRequester(focusRequester = firstActionFocusRequester)
-                    },
-                    isTv = isTv,
-                    imageVector = NextIcons.Share,
-                    title = stringResource(R.string.share),
-                    onClick = onShareAction,
-                )
-                SelectionAction(
-                    isTv = isTv,
-                    imageVector = NextIcons.Move,
-                    title = stringResource(R.string.move),
-                    onClick = onMoveAction,
-                )
-                                if (showHideAction) {
-                    SelectionAction(
-                        isTv = isTv,
-                        imageVector = NextIcons.HideSource,
-                        title = stringResource(id = R.string.hide),
-                        onClick = onHideAction,
-                    )
+                val order = if (onPinAction != null) {
+                    listOf("pin", "rename", "mark", "share", "delete", "move", "hide")
+                } else {
+                    listOf("rename", "move", "mark", "hide", "delete", "share")
                 }
-                SelectionAction(
-                    isTv = isTv,
-                    imageVector = NextIcons.Delete,
-                    title = stringResource(id = R.string.delete),
-                    onClick = onDeleteAction,
-                )
+                order.forEach { action ->
+                    when (action) {
+                        "pin" -> if (onPinAction != null) {
+                            SelectionAction(
+                                isTv = isTv,
+                                imageVector = dev.anilbeesetti.nextplayer.feature.videopicker.composables.PinIcon,
+                                title = pinTitle,
+                                onClick = onPinAction,
+                            )
+                        }
+                        "rename" -> if (showRenameAction) {
+                            SelectionAction(
+                                isTv = isTv,
+                                imageVector = NextIcons.Edit,
+                                title = stringResource(R.string.rename),
+                                onClick = onRenameAction,
+                            )
+                        }
+                        "mark" -> SelectionAction(
+                            isTv = isTv,
+                            imageVector = dev.anilbeesetti.nextplayer.feature.videopicker.composables.BrushIcon,
+                            title = "Mark as",
+                            onClick = { showMark = true },
+                        )
+                        "share" -> SelectionAction(
+                            modifier = Modifier.thenIf(condition = isTv) {
+                                focusRequester(focusRequester = firstActionFocusRequester)
+                            },
+                            isTv = isTv,
+                            imageVector = NextIcons.Share,
+                            title = stringResource(R.string.share),
+                            onClick = onShareAction,
+                        )
+                        "move" -> SelectionAction(
+                            isTv = isTv,
+                            imageVector = NextIcons.Move,
+                            title = stringResource(R.string.move),
+                            onClick = onMoveAction,
+                        )
+                        "hide" -> if (showHideAction) {
+                            SelectionAction(
+                                isTv = isTv,
+                                imageVector = NextIcons.HideSource,
+                                title = stringResource(id = R.string.hide),
+                                onClick = onHideAction,
+                            )
+                        }
+                        "delete" -> SelectionAction(
+                            isTv = isTv,
+                            imageVector = NextIcons.Delete,
+                            title = stringResource(id = R.string.delete),
+                            onClick = onDeleteAction,
+                        )
+                    }
+                }
             }
         }
     }
