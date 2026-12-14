@@ -40,7 +40,7 @@ fun RenameDialog(name: String, onDismiss: () -> Unit, onDone: (String) -> Unit) 
         confirmButton = {
             DoneButton(
                 enabled = mediaName.isNotBlank(),
-                onClick = { onDone(mediaName) },
+                                onClick = { onDone(mediaName.replace(':', '：').replace('*', '＊').replace('?', '？').replace('"', '＂').replace('<', '＜').replace('>', '＞').replace('|', '｜')) },
             )
         },
         dismissButton = { CancelButton(onClick = onDismiss) },
