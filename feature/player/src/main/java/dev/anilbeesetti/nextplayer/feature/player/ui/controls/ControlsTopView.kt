@@ -5,6 +5,8 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.offset
@@ -61,8 +63,10 @@ fun ControlsTopView(
     val decoderDescription = stringResource(R.string.select_decoders)
     // Add top spacing only when the system bars don't already provide it (e.g. on TV / landscape).
     val extraTopPadding = if (systemBarsPadding.calculateTopPadding() == 0.dp) 16.dp else 0.dp
+        val isPortrait = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
+    Column(modifier = modifier) {
     Row(
-        modifier = modifier
+        modifier = Modifier.fillMaxWidth()
             .padding(top = systemBarsPadding.calculateTopPadding())
             .padding(start = 8.dp, end = 16.dp)
             .padding(bottom = 16.dp)
@@ -88,7 +92,7 @@ color = Color.White,
             modifier = Modifier.weight(weight = 1f).padding(top = 0.9.dp).offset(x = (-12).dp, y = (-1.06).dp),
         )
 
-        Row(modifier = Modifier.offset(y = (-11.94).dp),
+                if (!isPortrait) Row(modifier = Modifier.offset(y = (-11.94).dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -106,6 +110,22 @@ color = Color.White,
             }
             speedButton()
         }
+        }
+    if (isPortrait) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(end = 16.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+        ) {
+            PlayerButton(modifier = Modifier.focusRequester(firstControlFocusRequester), onClick = onAudioClick) {
+                Icon(painter = painterResource(R.drawable.ic_audio_track), contentDescription = null, modifier = Modifier.size(24.3.dp))
+            }
+            PlayerButton(onClick = onSubtitleClick) {
+                Icon(painter = painterResource(R.drawable.ic_subtitle_track), contentDescription = null, modifier = Modifier.size(24.3.dp))
+            }
+            speedButton()
+        }
+    }
     }
 }
 
