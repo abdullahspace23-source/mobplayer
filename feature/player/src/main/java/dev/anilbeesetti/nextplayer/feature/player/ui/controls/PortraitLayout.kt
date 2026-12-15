@@ -21,7 +21,7 @@ fun isPortraitLayout(): Boolean = LocalConfiguration.current.orientation == Conf
 @Composable
 fun portraitTopBlockHeight(): Dp {
     val inset = WindowInsets.systemBars.union(WindowInsets.displayCutout).asPaddingValues().calculateTopPadding()
-    return inset + 132.dp
+        return inset + 120.dp
 }
 
 @Composable
@@ -34,12 +34,12 @@ fun portraitTopBlock(modifier: Modifier): Modifier =
 @Composable
 fun portraitVideoModifier(): Modifier =
     if (isPortraitLayout()) {
-        Modifier.padding(top = portraitTopBlockHeight()).height(portraitVideoHeight())
+                Modifier.padding(top = portraitTopBlockHeight() - 120.dp).height(portraitVideoHeight())
     } else {
         Modifier
     }
 
 @Composable
 fun PortraitVideoSpacer() {
-    Spacer(modifier = Modifier.height(portraitVideoHeight()))
+        Spacer(modifier = Modifier.height(maxOf(0.dp, portraitVideoHeight() - 208.dp)))
 }
