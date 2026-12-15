@@ -150,6 +150,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
                     1.75f,
                     2.0f,
                     2.5f,
+                    2.5f,
                     3.0f,
                     4.0f,
                     5.0f,
