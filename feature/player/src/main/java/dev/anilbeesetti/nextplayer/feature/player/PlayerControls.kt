@@ -56,7 +56,7 @@ fun PlayerControls(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        Column {
+                Column(modifier = Modifier.align(Alignment.TopStart)) {
             AnimatedVisibility(
                 visible = controlsVisibilityState.controlsVisible,
                 enter = EnterTransition.None,
