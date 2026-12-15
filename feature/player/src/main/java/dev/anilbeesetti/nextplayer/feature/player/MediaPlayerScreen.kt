@@ -42,6 +42,7 @@ import dev.anilbeesetti.nextplayer.feature.player.state.rememberVolumeState
 import dev.anilbeesetti.nextplayer.feature.player.ui.PlayerErrorDialogs
 import dev.anilbeesetti.nextplayer.feature.player.ui.PlayerGestures
 import dev.anilbeesetti.nextplayer.feature.player.ui.PlayerVerticalGestureIndicators
+import dev.anilbeesetti.nextplayer.feature.player.ui.PortraitQueue
 import dev.anilbeesetti.nextplayer.feature.player.ui.SubtitleConfiguration
 import dev.anilbeesetti.nextplayer.feature.player.ui.preview.rememberPreviewPlayer
 import dev.anilbeesetti.nextplayer.feature.player.utils.PlayerApi
@@ -240,7 +241,7 @@ internal fun MediaPlayerContent(
                 }
             },
                     )
-            dev.anilbeesetti.nextplayer.feature.player.ui.PortraitQueue(player = player)
+                        PortraitQueue(player = player)
         if (volumeAndBrightnessGestureState != null && volumeState != null &&
             brightnessState != null
         ) {
