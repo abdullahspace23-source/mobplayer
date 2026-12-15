@@ -68,7 +68,7 @@ fun MediaView(
 ) {
     val haptic = LocalHapticFeedback.current
 
-        val context = LocalContext.current; androidx.compose.runtime.LaunchedEffect(Unit) { PinnedFolders.load(context) }
+            val context = LocalContext.current; androidx.compose.runtime.LaunchedEffect(Unit) { PinnedFolders.load(context) }; androidx.compose.runtime.LaunchedEffect(PinnedFolders.paths.toSet()) { if (lazyGridState.firstVisibleItemIndex <= PinnedFolders.paths.size) lazyGridState.requestScrollToItem(0) }
     val isTv = remember { context.isTelevision }
     val folderMinWidth = if (isTv) 160.dp else 90.dp
     val videoMinWidth = if (isTv) 240.dp else 130.dp
