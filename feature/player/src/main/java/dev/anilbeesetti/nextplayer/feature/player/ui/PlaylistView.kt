@@ -297,4 +297,55 @@ private fun EmptyPlaylistView() {
             textAlign = TextAlign.Center,
         )
     }
+}@OptIn(UnstableApi::class)
+@Composable
+fun BoxScope.PortraitQueue(player: Player) {
+    if (!dev.anilbeesetti.nextplayer.feature.player.ui.controls.isPortraitLayout()) return
+    val hapticFeedback = LocalHapticFeedback.current
+    val playlistState = rememberPlaylistState(player = player)
+    val lazyListState = rememberLazyListState()
+    val reorderableLazyListState =
+        rememberReorderableLazyListState(lazyListState = lazyListState) { from, to ->
+            playlistState.moveItem(
+                from.index,
+                to.index,
+            )
+            hapticFeedback.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+        }
+    LaunchedEffect(playlistState.currentMediaItemIndex) {
+        val currentIndex = playlistState.currentMediaItemIndex
+        if (currentIndex >= 0 && currentIndex < playlistState.mediaItemCount) {
+            lazyListState.scrollToItem(index = currentIndex)
+        }
+    }
+    LazyColumn(
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .fillMaxWidth()
+            .padding(top = dev.anilbeesetti.nextplayer.feature.player.ui.controls.portraitTopBlockHeight() + 116.dp),
+        state = lazyListState,
+        contentPadding = PaddingValues(8.dp),
+    ) {
+        items(
+            count = playlistState.mediaItemCount,
+            key = { index -> playlistState.getMediaItemAt(index).mediaId },
+        ) { index ->
+            val mediaItem = playlistState.getMediaItemAt(index)
+            ReorderableItem(
+                state = reorderableLazyListState,
+                key = mediaItem.mediaId,
+            ) {
+                val isCurrentItem = index == playlistState.currentMediaItemIndex
+                PlaylistItemView(
+                    mediaItem = mediaItem,
+                    isFirstItem = index == 0,
+                    isLastItem = index == playlistState.mediaItemCount - 1,
+                    isCurrentItem = isCurrentItem,
+                    canDelete = playlistState.mediaItemCount > 1,
+                    onClick = { playlistState.seekToItem(index = index) },
+                    onDelete = { playlistState.removeItem(index = index) },
+                )
+            }
+        }
+    }
 }
