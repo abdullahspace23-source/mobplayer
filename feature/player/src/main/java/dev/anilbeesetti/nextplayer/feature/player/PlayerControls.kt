@@ -73,7 +73,7 @@ fun PlayerControls(
                     speedButton = { PlaybackSpeedButton(player = player, onClick = { onShowOverlay(OverlayView.PLAYBACK_SPEED) }) },
                 )
             }
-            Spacer(modifier = Modifier.weight(weight = 1f))
+                        if (dev.anilbeesetti.nextplayer.feature.player.ui.controls.isPortraitLayout()) dev.anilbeesetti.nextplayer.feature.player.ui.controls.PortraitVideoSpacer() else Spacer(modifier = Modifier.weight(weight = 1f))
             AnimatedVisibility(
                 visible =
                     controlsVisibilityState.controlsVisible &&
