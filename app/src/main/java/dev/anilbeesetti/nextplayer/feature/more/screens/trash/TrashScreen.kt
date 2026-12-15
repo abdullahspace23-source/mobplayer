@@ -94,7 +94,19 @@ internal fun TrashScreenContent(state: TrashUiState, onAction: (TrashAction) -> 
                         )
                     }
                 },
-                actions = {
+                                    actions = {
+                        if (state.videos.result.orEmpty().isNotEmpty()) {
+                            TextButton(
+                                onClick = {
+                                    state.videos.result.orEmpty().forEach { video ->
+                                        if (!selectionManager.isVideoSelected(video = video)) {
+                                            selectionManager.toggleVideoSelection(video = video)
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.tvFocusRing(),
+                            ) { Text(text = "Select all") }
+                        }
                     if (selectionManager.isInSelectionMode &&
                         selectionManager.selectionItems.isNotEmpty()
                     ) {
