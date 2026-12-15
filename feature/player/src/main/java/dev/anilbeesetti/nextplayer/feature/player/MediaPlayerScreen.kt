@@ -239,7 +239,8 @@ internal fun MediaPlayerContent(
                     }
                 }
             },
-        )
+                    )
+            dev.anilbeesetti.nextplayer.feature.player.ui.PortraitQueue(player = player)
         if (volumeAndBrightnessGestureState != null && volumeState != null &&
             brightnessState != null
         ) {
