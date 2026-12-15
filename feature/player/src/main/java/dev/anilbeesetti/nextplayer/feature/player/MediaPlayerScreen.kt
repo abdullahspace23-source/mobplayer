@@ -181,6 +181,7 @@ internal fun MediaPlayerContent(
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (pictureInPictureState != null) {
             PlayerContentFrame(
+                                modifier = dev.anilbeesetti.nextplayer.feature.player.ui.controls.portraitVideoModifier(),
                 player = player,
                 pictureInPictureState = pictureInPictureState,
                 videoZoomAndContentScaleState = videoZoomAndContentScaleState,
