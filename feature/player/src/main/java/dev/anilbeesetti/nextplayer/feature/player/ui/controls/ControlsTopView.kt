@@ -64,7 +64,7 @@ fun ControlsTopView(
     // Add top spacing only when the system bars don't already provide it (e.g. on TV / landscape).
     val extraTopPadding = if (systemBarsPadding.calculateTopPadding() == 0.dp) 16.dp else 0.dp
         val isPortrait = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
-    Column(modifier = modifier) {
+        Column(modifier = portraitTopBlock(modifier)) {
     Row(
         modifier = Modifier.fillMaxWidth()
             .padding(top = systemBarsPadding.calculateTopPadding())
