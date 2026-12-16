@@ -113,7 +113,7 @@ color = Color.White,
         }
     if (isPortrait) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(end = 16.dp, bottom = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(end = 16.dp, bottom = 8.dp).offset(y = (-20).dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
         ) {
