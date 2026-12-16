@@ -110,7 +110,7 @@ fun PlayerControls(
                         onShowOverlay(OverlayView.VIDEO_CONTENT_SCALE)
                     },
                     onPictureInPictureClick = onPictureInPictureClick,
-                    onPlaylistClick = { onShowOverlay(OverlayView.PLAYLIST) },
+                    onPlaylistClick = { onShowOverlay(OverlayView.PLAYLIST) }, onAudioClick = { onShowOverlay(OverlayView.AUDIO_SELECTOR) }, onSubtitleClick = { onShowOverlay(OverlayView.SUBTITLE_SELECTOR) }, speedButton = { PlaybackSpeedButton(player = player, onClick = { onShowOverlay(OverlayView.PLAYBACK_SPEED) }) },
                 )
             }
         }
