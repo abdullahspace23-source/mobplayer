@@ -111,7 +111,7 @@ color = Color.White,
             speedButton()
         }
         }
-    if (isPortrait) {
+    if (false) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(end = 16.dp, bottom = 8.dp).offset(y = (-20).dp),
             verticalAlignment = Alignment.CenterVertically,
