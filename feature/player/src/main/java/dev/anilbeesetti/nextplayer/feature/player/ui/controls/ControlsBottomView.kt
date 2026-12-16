@@ -206,7 +206,7 @@ fun ControlsBottomView(
                     }
                 }
 
-                if (!useCompactControls) {
+                if (true) {
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -270,7 +270,7 @@ modifier = Modifier.size(29.dp),
                         player = player,
                         onClick = onPlaybackSpeedClick,
                     )
-                    RotateButton()
+                    // rotate moved above seekbar
                 }
             } else {
                 Box(modifier = Modifier.fillMaxWidth()) {
