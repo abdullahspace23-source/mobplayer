@@ -266,10 +266,10 @@ fun ControlsBottomView(
 modifier = Modifier.size(29.dp),
                         )
                     }
-                    PlaybackSpeedButton(
+                    /*PlaybackSpeedButton(
                         player = player,
                         onClick = onPlaybackSpeedClick,
-                    )
+                    )) */
                     // rotate moved above seekbar
                 }
             } else {
