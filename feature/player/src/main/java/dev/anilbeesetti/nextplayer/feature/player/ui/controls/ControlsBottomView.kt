@@ -90,7 +90,7 @@ fun ControlsBottomView(
     onPlayInBackgroundClick: () -> Unit,
     onSeek: (Long) -> Unit,
     onSeekEnd: () -> Unit,
-    onPlaylistClick: () -> Unit = {},
+    onPlaylistClick: () -> Unit = {}, onAudioClick: () -> Unit = {}, onSubtitleClick: () -> Unit = {}, speedButton: @Composable () -> Unit = {},
 ) {
     val systemBarsPadding = WindowInsets.systemBars.union(
         WindowInsets.displayCutout,
@@ -215,7 +215,7 @@ fun ControlsBottomView(
                             player = player,
                             onClick = onPlaybackSpeedClick,
                         ) */
-
+if (androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT) { PlayerButton(onClick = onAudioClick) { Icon(painter = painterResource(R.drawable.ic_audio_track), contentDescription = null, modifier = Modifier.size(24.3.dp)) }; PlayerButton(onClick = onSubtitleClick) { Icon(painter = painterResource(R.drawable.ic_subtitle_track), contentDescription = null, modifier = Modifier.size(24.3.dp)) }; speedButton() }
                         if (!isTv) {
                             RotateButton()
                         }
