@@ -250,8 +250,8 @@ internal fun MediaPlayerContent(
             )
         }
     }
-
-    if (api?.suppressErrorMessage != true) {
+androidx.compose.runtime.LaunchedEffect(errorState.playbackError) { if (errorState.playbackError != null && player.hasNextMediaItem() && player.duration > 0 && player.duration - player.currentPosition < 15000) { errorState.dismiss(); player.seekToNext(); player.play() } }
+        if (api?.suppressErrorMessage != true && !(player.hasNextMediaItem() && player.duration > 0 && player.duration - player.currentPosition < 15000)) {
         PlayerErrorDialogs(
             decoderRecoveryState = state.decoderServiceState.recoveryState,
             playbackError = errorState.playbackError,
