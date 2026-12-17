@@ -65,7 +65,7 @@ internal fun PlayerErrorDialogs(
             title = { Text(text = stringResource(coreUiR.string.error_playing_video)) },
             text = {
                 Text(
-                    text = playbackError?.message
+                    text = playbackError?.let { "${it.errorCodeName}: ${it.cause}" }
                         ?: stringResource(
                             id = if (allDecoderModesFailed) {
                                 coreUiR.string.no_supported_decoder
