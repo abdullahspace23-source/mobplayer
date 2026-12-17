@@ -526,7 +526,7 @@ val pillColor = MaterialTheme.colorScheme.secondaryContainer
     Box(
         modifier = modifier
             .clip(shape = CircleShape)
-            ..background(MaterialTheme.colorScheme.surfaceContainer)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(4.dp),
     ) {
         LookaheadScope {
