@@ -522,11 +522,11 @@ fun NavigationView(
     val boundsTransform = remember { BoundsTransform { _, _ -> animationSpec } }
     var dragging by remember { mutableStateOf(false) }
 var dragX by remember { mutableStateOf(0f) }
-val pillColor = Color.White.copy(alpha = 0.16f)
+val pillColor = MaterialTheme.colorScheme.secondaryContainer
     Box(
         modifier = modifier
             .clip(shape = CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.72f)).border(1.dp, Color.White.copy(alpha = 0.18f), CircleShape)
+            ..background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(4.dp),
     ) {
         LookaheadScope {
@@ -541,7 +541,7 @@ val pillColor = Color.White.copy(alpha = 0.16f)
                                     boundsTransform = boundsTransform,
                                 )
                                 .clip(shape = CircleShape)
-                                .background(Color.White.copy(alpha = 0.16f)).border(1.dp, Color.White.copy(alpha = 0.28f), CircleShape),
+                                .background(MaterialTheme.colorScheme.secondaryContainer),
                         )
                     }
                 }
@@ -607,7 +607,7 @@ val i = raw
                         ) {
                             CompositionLocalProvider(
                                 value = LocalContentColor provides if (isSelected) {
-                                    MaterialTheme.colorScheme.primary
+                                    MaterialTheme.colorScheme.onSecondaryContainer
                                 } else {
                                     MaterialTheme.colorScheme.onSurfaceVariant
                                 },
