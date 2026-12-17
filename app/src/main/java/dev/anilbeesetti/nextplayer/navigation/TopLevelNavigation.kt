@@ -39,7 +39,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -521,12 +521,11 @@ fun NavigationView(
     val boundsTransform = remember { BoundsTransform { _, _ -> animationSpec } }
     var dragging by remember { mutableStateOf(false) }
 var dragX by remember { mutableStateOf(0f) }
-val pillColor = MaterialTheme.colorScheme.secondaryContainer
-
+val pillColor = Color.White.copy(alpha = 0.16f)
     Box(
         modifier = modifier
             .clip(shape = CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.72f)).border(1.dp, Color.White.copy(alpha = 0.18f), CircleShape)
             .padding(4.dp),
     ) {
         LookaheadScope {
@@ -541,7 +540,7 @@ val pillColor = MaterialTheme.colorScheme.secondaryContainer
                                     boundsTransform = boundsTransform,
                                 )
                                 .clip(shape = CircleShape)
-                                .background(MaterialTheme.colorScheme.secondaryContainer),
+                                .background(Color.White.copy(alpha = 0.16f)).border(1.dp, Color.White.copy(alpha = 0.28f), CircleShape),
                         )
                     }
                 }
@@ -607,7 +606,7 @@ val i = raw
                         ) {
                             CompositionLocalProvider(
                                 value = LocalContentColor provides if (isSelected) {
-                                    MaterialTheme.colorScheme.onSecondaryContainer
+                                    MaterialTheme.colorScheme.primary
                                 } else {
                                     MaterialTheme.colorScheme.onSurfaceVariant
                                 },
