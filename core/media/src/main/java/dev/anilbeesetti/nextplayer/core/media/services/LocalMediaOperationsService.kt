@@ -182,6 +182,7 @@ class LocalMediaOperationsService(private val context: Context) : MediaOperation
         ensureActive: () -> Unit,
     ): File? {
         if (!source.exists() || !destination.createNewFile()) return null
+      if (source.renameTo(destination)) return destination
         val expectedBytes = source.length()
 
         val copiedBytes = try {
