@@ -198,7 +198,7 @@ internal fun VaultScreenContent(state: VaultUiState, onAction: (VaultAction) -> 
         )
     }
 
-    if (state.isUnhiding) {
+        if (false && state.isUnhiding) {
         VaultProgressDialog(message = stringResource(R.string.unhiding_videos_in_progress))
     }
 }
