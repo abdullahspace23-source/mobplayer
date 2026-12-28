@@ -38,8 +38,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.anilbeesetti.nextplayer.core.common.extensions.isTelevision
-import dev.anilbeesetti.nextplayer.core.ui.components.requestFocusUntilLanded
+import dev.anilbeesetti.nextplayer.core.ui.components.requestFocusUnComposable
 import androidx.compose.ui.draw.rotate
+import dev.anilbeesetti.nextplayer.core.ui.theme.NextPlayerTheme
 @Composable
 fun BoxScope.OverlayView(
     modifier: Modifier = Modifier,
