@@ -56,6 +56,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
     modifier: Modifier = Modifier,
     show: Boolean,
     player: Player,
+    onBackClick: (() -> Unit)? = null,
 ) {
     val hapticFeedback = LocalHapticFeedback.current
     val playbackParametersState = rememberPlaybackParametersState(player = player)
@@ -64,6 +65,7 @@ fun BoxScope.PlaybackSpeedSelectorView(
         modifier = modifier,
         show = show,
         title = stringResource(R.string.select_playback_speed),
+        onBackClick = onBackClick,
     ) {
         Column(
             modifier = Modifier
