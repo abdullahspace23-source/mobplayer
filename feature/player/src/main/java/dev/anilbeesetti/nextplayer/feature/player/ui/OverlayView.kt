@@ -119,7 +119,7 @@ fun BoxScope.OverlayView(
                                                         Text(text = "| SW", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
                         }
                                 }
-                                if (onBackClick != null) { Spacer(Modifier.weight(1f)); androidx.compose.material3.FilledTonalIconButton(onClick = onBackClick) { Text("←") } }
+                                                if (onBackClick != null) { Spacer(Modifier.weight(1f)); androidx.compose.material3.FilledTonalIconButton(onClick = onBackClick) { androidx.compose.material3.Icon(imageVector = dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons.ArrowBack, contentDescription = null) } }
                 }
                 Spacer(modifier = Modifier.size(8.dp))
                 content()
