@@ -46,7 +46,7 @@ fun BoxScope.OverlayView(
     modifier: Modifier = Modifier,
     show: Boolean,
     title: String,
-        onSwClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit,
+                onSwClick: (() -> Unit)? = null, onBackClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit,
 ) {
     val configuration = LocalConfiguration.current
     val context = LocalContext.current
@@ -114,10 +114,12 @@ fun BoxScope.OverlayView(
                         style = MaterialTheme.typography.headlineSmall,
                     )
                     if (onSwClick != null) {
+                       
                                                 androidx.compose.material3.TextButton(onClick = onSwClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp)) {
                                                         Text(text = "| SW", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
                         }
-                    }
+                                }
+                                if (onBackClick != null) { Spacer(Modifier.weight(1f)); androidx.compose.material3.FilledTonalIconButton(onClick = onBackClick) { Text("←") } }
                 }
                 Spacer(modifier = Modifier.size(8.dp))
                 content()
