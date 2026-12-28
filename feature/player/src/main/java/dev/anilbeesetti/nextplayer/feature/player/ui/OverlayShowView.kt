@@ -68,6 +68,7 @@ fun BoxScope.OverlayShowView(
     PlaybackSpeedSelectorView(
         show = overlayView == OverlayView.PLAYBACK_SPEED,
         player = player,
+        onBackClick = onDismiss,
     )
 
     VideoContentScaleSelectorView(
