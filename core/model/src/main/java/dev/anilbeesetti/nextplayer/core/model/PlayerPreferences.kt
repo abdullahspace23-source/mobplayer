@@ -11,7 +11,7 @@ data class PlayerPreferences(
     val rememberSelections: Boolean = true,
     val playerScreenOrientation: ScreenOrientation = ScreenOrientation.LANDSCAPE_AUTO,
     val playerVideoZoom: VideoContentScale = VideoContentScale.BEST_FIT,
-    val defaultPlaybackSpeed: Float = 1.40f,
+    val defaultPlaybackSpeed: Float = 1.20f,
     val autoplay: Boolean = true,
     val enableTunneledPlayback: Boolean = false,
     val autoPip: Boolean = false,
