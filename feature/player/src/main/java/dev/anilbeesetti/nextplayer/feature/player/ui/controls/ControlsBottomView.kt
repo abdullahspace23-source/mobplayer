@@ -298,7 +298,7 @@ modifier = Modifier.size(29.dp),
                     Row(
                         modifier = Modifier.align(Alignment.Center),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(80.dp),
+                        horizontalArrangement = Arrangement.spacedBy(60.dp),
                     ) {
                         PreviousButton(player = player)
                         PlayPauseButton(player = player)
