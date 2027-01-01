@@ -5,7 +5,7 @@ import dev.anilbeesetti.nextplayer.core.ui.R
 import io.github.anilbeesetti.nextlib.media3ext.ffdecoder.DecoderMode
 
 val selectableDecoderModes = listOf(
-    // DecoderMode.HARDWARE,
+    DecoderMode.HARDWARE,
     DecoderMode.SOFTWARE,
     DecoderMode.FFMPEG,
 )
