@@ -927,7 +927,7 @@ class PlayerService : MediaSessionService() {
         decoderManager = DecoderManager()
         val renderersFactory = NextRenderersFactory(
             context = applicationContext,
-        ).setDecoderManager(decoderManager = decoderManager)
+        .apply { setEnableDecoderFallback(true) }
 
         trackSelector = DefaultTrackSelector(applicationContext).apply {
             setParameters(
