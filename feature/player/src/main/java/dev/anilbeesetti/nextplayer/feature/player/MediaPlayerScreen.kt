@@ -250,7 +250,7 @@ internal fun MediaPlayerContent(
             )
         }
     }
-androidx.compose.runtime.LaunchedEffect(errorState.playbackError) { if (errorState.playbackError != null && player.hasNextMediaItem() && player.duration > 0 && player.duration - player.currentPosition < 15000) { errorState.dismiss(); player.seekToNext(); player.play() } }
+    androidx.compose.runtime.LaunchedEffect(errorState.playbackError) { val error = errorState.playbackError; if (error != null && player.duration > 0) { val left = player.duration - player.currentPosition; if (left < 15000) { if (player.hasNextMediaItem()) { errorState.dismiss(); player.seekToNext(); player.play() } } else if (error.errorCode == androidx.media3.common.PlaybackException.ERROR_CODE_IO_UNSPECIFIED) { val target = player.currentPosition + 10000; errorState.dismiss(); player.prepare(); player.seekTo(target); player.play() } } }
         if (api?.suppressErrorMessage != true && !(player.hasNextMediaItem() && player.duration > 0 && player.duration - player.currentPosition < 15000)) {
         PlayerErrorDialogs(
             decoderRecoveryState = state.decoderServiceState.recoveryState,
